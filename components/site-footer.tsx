@@ -1,11 +1,27 @@
-import Image from "next/image"
-import Link from "next/link"
-import { Mail, MapPin, Phone } from "lucide-react"
-import { categories } from "@/lib/catalog-data"
-import { t } from "@/lib/i18n"
-import { company, navItems } from "@/lib/site-data"
+import Image from 'next/image'
+import Link from 'next/link'
+import { Mail, MapPin, Phone } from 'lucide-react'
+import type { CategoryNavItem } from '@/lib/data-backend'
+import { company, navItems, R2_BRAND } from '@/lib/site-data'
 
-export function CtaBand() {
+interface ContactProps {
+  tel?: string
+  hotline?: string
+  email?: string
+  legalName?: string
+  logoUrl?: string
+  address?: string
+  categories?: CategoryNavItem[]
+}
+
+export function CtaBand({
+  tel = company.tel,
+  hotline = company.hotline,
+  email = company.email,
+}: ContactProps = {}) {
+  const telHref = `tel:+86${tel.replace(/\D/g, '').replace(/^0/, '')}`
+  const hotlineHref = `tel:${hotline.replace(/\D/g, '')}`
+
   return (
     <section aria-labelledby="cta-heading" className="bg-primary text-primary-foreground">
       <div className="mx-auto grid max-w-7xl gap-8 px-4 py-14 sm:px-6 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:px-8">
@@ -24,32 +40,32 @@ export function CtaBand() {
         <ul className="grid gap-3 text-sm">
           <li>
             <a
-              href={company.telHref}
+              href={telHref}
               className="flex items-center gap-3 rounded-lg border border-primary-foreground/25 px-4 py-3 hover:bg-primary-foreground/10"
             >
               <Phone className="size-4 text-accent-soft" aria-hidden />
               <span className="text-primary-foreground/80">Tel</span>
-              <span className="ml-auto font-mono tnum">{company.tel}</span>
+              <span className="ml-auto font-mono tnum">{tel}</span>
             </a>
           </li>
           <li>
             <a
-              href={company.hotlineHref}
+              href={hotlineHref}
               className="flex items-center gap-3 rounded-lg border border-primary-foreground/25 px-4 py-3 hover:bg-primary-foreground/10"
             >
               <Phone className="size-4 text-accent-soft" aria-hidden />
               <span className="text-primary-foreground/80">Service hotline</span>
-              <span className="ml-auto font-mono tnum">{company.hotline}</span>
+              <span className="ml-auto font-mono tnum">{hotline}</span>
             </a>
           </li>
           <li>
             <a
-              href={`mailto:${company.email}`}
+              href={`mailto:${email}`}
               className="flex items-center gap-3 rounded-lg border border-primary-foreground/25 px-4 py-3 hover:bg-primary-foreground/10"
             >
               <Mail className="size-4 text-accent-soft" aria-hidden />
               <span className="text-primary-foreground/80">Email</span>
-              <span className="ml-auto font-mono">{company.email}</span>
+              <span className="ml-auto font-mono">{email}</span>
             </a>
           </li>
         </ul>
@@ -58,17 +74,26 @@ export function CtaBand() {
   )
 }
 
-export function SiteFooter() {
+export function SiteFooter({
+  categories = [],
+  legalName = company.legalName,
+  logoUrl = R2_BRAND.logo,
+  email = company.email,
+  tel = company.tel,
+  hotline = company.hotline,
+  address = company.addressEn,
+}: ContactProps) {
   return (
     <footer className="bg-midnight text-midnight-foreground">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr] lg:px-8">
         <div>
           <Link href="/" aria-label="Theolith Functional Materials, home" className="inline-block rounded bg-background p-2.5">
             <Image
-              src="/images/brand/theolith-logo.png"
+              src={logoUrl}
               alt="Theolith Functional Materials"
               width={220}
               height={55}
+              data-seo-id="brand-logo-footer"
               className="h-9 w-auto object-contain"
             />
           </Link>
@@ -94,7 +119,7 @@ export function SiteFooter() {
             {categories.map((c) => (
               <li key={c.slug}>
                 <Link href={`/products?category=${c.slug}`} className="text-midnight-foreground/75 hover:text-primary-foreground">
-                  {t(c.name)}
+                  {c.name}
                 </Link>
               </li>
             ))}
@@ -106,21 +131,21 @@ export function SiteFooter() {
             <li className="flex gap-3">
               <Phone className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden />
               <span className="font-mono tnum">
-                {company.tel}
+                {tel}
                 <br />
-                {company.hotline}
+                {hotline}
               </span>
             </li>
             <li className="flex gap-3">
               <Mail className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden />
-              <a href={`mailto:${company.email}`} className="font-mono hover:text-primary-foreground">
-                {company.email}
+              <a href={`mailto:${email}`} className="font-mono hover:text-primary-foreground">
+                {email}
               </a>
             </li>
             <li className="flex gap-3">
               <MapPin className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden />
               <address className="not-italic">
-                <span>Headquarters:</span> {company.addressEn}
+                Headquarters: {address}
               </address>
             </li>
           </ul>
@@ -128,7 +153,7 @@ export function SiteFooter() {
       </div>
       <div className="border-t border-midnight-foreground/15">
         <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-5 text-xs text-midnight-foreground/65 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
-          <p>&copy; {new Date().getFullYear()} {company.legalName} All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} {legalName} All rights reserved.</p>
           <div className="flex items-center gap-4">
             <Link href="/privacy" className="hover:text-primary-foreground">
               Privacy Policy

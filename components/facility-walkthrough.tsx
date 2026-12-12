@@ -1,11 +1,11 @@
-"use client"
+'use client'
 
-import Image from "next/image"
-import { useEffect, useRef, useState } from "react"
-import { facilityZones } from "@/lib/site-data"
-import { cn } from "@/lib/utils"
-import { Reveal } from "./reveal"
-import { SectionHeading } from "./section-heading"
+import Image from 'next/image'
+import { useEffect, useRef, useState } from 'react'
+import { facilityZones } from '@/lib/site-data'
+import { cn } from '@/lib/utils'
+import { Reveal } from './reveal'
+import { SectionHeading } from './section-heading'
 
 export function FacilityWalkthrough() {
   const [active, setActive] = useState(0)
@@ -18,7 +18,7 @@ export function FacilityWalkthrough() {
           if (e.isIntersecting) setActive(Number((e.target as HTMLElement).dataset.index))
         })
       },
-      { rootMargin: "-45% 0px -45% 0px" },
+      { rootMargin: '-45% 0px -45% 0px' },
     )
     refs.current.forEach((n) => n && observer.observe(n))
     return () => observer.disconnect()
@@ -31,7 +31,7 @@ export function FacilityWalkthrough() {
           id="facility-heading"
           eyebrow="Facility walkthrough"
           title="From analytical bench to FCL dispatch on one Nanjing campus"
-          intro="Inspect each engineering zone across our 30,000 m² facility and co-located pilot workshop."
+          intro="Inspect each engineering zone across our 30,000 m2 facility and co-located pilot workshop."
         />
         <div className="mt-12 grid gap-10 lg:grid-cols-2">
           <div className="hidden lg:block">
@@ -43,10 +43,12 @@ export function FacilityWalkthrough() {
                     src={z.image}
                     alt={z.alt}
                     fill
+                    loading="lazy"
                     sizes="560px"
+                    data-seo-id={`facility-stage-${z.id}`}
                     className={cn(
-                      "object-cover transition-opacity duration-500 motion-reduce:transition-none",
-                      i === active ? "opacity-100" : "opacity-0",
+                      'object-cover transition-opacity duration-500 motion-reduce:transition-none',
+                      i === active ? 'opacity-100' : 'opacity-0',
                     )}
                   />
                 ))}
@@ -70,17 +72,25 @@ export function FacilityWalkthrough() {
                   }}
                   data-index={i}
                   className={cn(
-                    "rounded-lg border p-5 transition-colors lg:min-h-[11rem]",
-                    activeStep ? "border-accent bg-background shadow-xs" : "border-border bg-background hover:border-primary/40",
+                    'rounded-lg border p-5 transition-colors lg:min-h-[11rem]',
+                    activeStep ? 'border-accent bg-background shadow-xs' : 'border-border bg-background hover:border-primary/40',
                   )}
                 >
                   <Reveal>
                     <div className="relative mb-4 aspect-[16/10] overflow-hidden rounded-lg border border-border lg:hidden">
-                      <Image src={z.image} alt={z.alt} fill sizes="100vw" className="object-cover" />
+                      <Image
+                        src={z.image}
+                        alt={z.alt}
+                        fill
+                        loading="lazy"
+                        sizes="100vw"
+                        data-seo-id={`facility-mobile-${z.id}`}
+                        className="object-cover"
+                      />
                     </div>
                     <button type="button" onClick={() => setActive(i)} className="w-full text-left">
                       <div className="flex flex-wrap items-center gap-3">
-                        <p className={cn("font-mono text-xs uppercase tracking-widest", activeStep ? "text-accent-ink font-semibold" : "text-muted-foreground")}>
+                        <p className={cn('font-mono text-xs uppercase tracking-widest', activeStep ? 'font-semibold text-accent-ink' : 'text-muted-foreground')}>
                           {z.step}
                         </p>
                         <span className="rounded border border-border bg-muted px-2 py-0.5 font-mono text-[11px] text-foreground">{z.metric}</span>

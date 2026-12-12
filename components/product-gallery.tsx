@@ -1,9 +1,9 @@
-"use client"
+'use client'
 
-import Image from "next/image"
-import { useState } from "react"
-import type { ProductImage } from "@/lib/catalog-data"
-import { cn } from "@/lib/utils"
+import Image from 'next/image'
+import { useState } from 'react'
+import type { ProductImage } from '@/lib/catalog-data'
+import { cn } from '@/lib/utils'
 
 export function ProductGallery({ images }: { images: ProductImage[] }) {
   const [selected, setSelected] = useState(0)
@@ -19,6 +19,7 @@ export function ProductGallery({ images }: { images: ProductImage[] }) {
           fill
           priority
           sizes="(min-width:1024px) 440px, 100vw"
+          data-seo-id="product-detail-main"
           className="object-contain p-3"
         />
       </div>
@@ -34,11 +35,19 @@ export function ProductGallery({ images }: { images: ProductImage[] }) {
                   aria-current={active}
                   aria-label={`View photo ${i + 1}`}
                   className={cn(
-                    "relative block aspect-[4/3] w-full overflow-hidden rounded border bg-background transition-colors",
-                    active ? "border-accent ring-1 ring-accent" : "border-border hover:border-primary/50",
+                    'relative block aspect-[4/3] w-full overflow-hidden rounded border bg-background transition-colors',
+                    active ? 'border-accent ring-1 ring-accent' : 'border-border hover:border-primary/50',
                   )}
                 >
-                  <Image src={img.src} alt={img.alt} fill sizes="120px" className="object-contain p-1" />
+                  <Image
+                    src={img.src}
+                    alt={img.alt}
+                    fill
+                    loading="lazy"
+                    sizes="120px"
+                    data-seo-id={`product-thumb-${i + 1}`}
+                    className="object-contain p-1"
+                  />
                 </button>
               </li>
             )

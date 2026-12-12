@@ -1,25 +1,52 @@
-import type { Metadata } from "next"
-import Image from "next/image"
-import Link from "next/link"
-import { ApplicationBento } from "@/components/application-bento"
-import { PageHero } from "@/components/page-hero"
-import { Reveal } from "@/components/reveal"
-import { SectionHeading } from "@/components/section-heading"
-import { pilotConsultationSteps } from "@/lib/site-data"
+import type { Metadata } from 'next'
+import Image from 'next/image'
+import Link from 'next/link'
+import { ApplicationBento } from '@/components/application-bento'
+import { FacilityGalleryGrid } from '@/components/facility-gallery-grid'
+import { PageHero } from '@/components/page-hero'
+import { Reveal } from '@/components/reveal'
+import { SectionHeading } from '@/components/section-heading'
+import { getTenantSiteData } from '@/lib/data-backend'
+import { clampSeoText, resolveCanonicalFormalHost } from '@/lib/seo-host-guard'
+import { buildBreadcrumbSchema, serializeJsonLd } from '@/lib/seo-schema'
+import { casesWorkshopPhotos, pilotConsultationSteps, R2_BASE } from '@/lib/site-data'
+import { siteContentMetadata } from '@/lib/site-content/site-content'
 
-export const metadata: Metadata = {
-  title: "Cases & Applications",
-  description: "Explore how pipe, fire-main, potable water, profile, WPC/SPC board & cable manufacturers run Three-Party Pilot trials with Theolith.",
+export const revalidate = 60
+
+export async function generateMetadata(): Promise<Metadata> {
+  const [tenant, cmsMeta] = await Promise.all([
+    getTenantSiteData('en'),
+    siteContentMetadata('/cases', 'en'),
+  ])
+  const formalHost = resolveCanonicalFormalHost(tenant.domain)
+  return {
+    title: clampSeoText('Cases & Three-Party Pilot Extrusion Cooperation', 64),
+    description: clampSeoText(
+      'Inspect how pressure pipe, fire sprinkler, potable water, window profile, WPC/SPC board and cable lines qualify formulations with Theolith.',
+      155,
+    ),
+    ...cmsMeta,
+    ...(formalHost ? { alternates: { canonical: `https://${formalHost}/cases` } } : {}),
+  }
 }
 
-export default function CasesPage() {
+export default async function CasesPage() {
+  const tenant = await getTenantSiteData('en')
+  const base = `https://${resolveCanonicalFormalHost(tenant.domain) || tenant.domain || 'theolith.vercel.app'}`
+  const breadcrumb = buildBreadcrumbSchema([
+    { name: 'Home', url: `${base}/` },
+    { name: 'Cases & Applications', url: `${base}/cases` },
+  ])
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumb) }} />
       <PageHero
         eyebrow="Cases & Applications"
         title="Co-developed formulations qualified on real extrusion lines"
         intro="To protect customer confidentiality, third-party buyer company names are not disclosed online. Instead, inspect our verified sector cooperation matrix and Three-Party Pilot Workshop workflow."
-        crumbs={[{ label: "Cases" }]}
+        crumbs={[{ label: 'Cases' }]}
       />
 
       <ApplicationBento />
@@ -57,10 +84,12 @@ export default function CasesPage() {
               <div className="overflow-hidden rounded-lg border border-border bg-muted">
                 <div className="relative aspect-[4/3]">
                   <Image
-                    src="/images/facility/pilot-extrusion.jpg"
+                    src={`${R2_BASE}/facility/application-14.webp`}
                     alt="Conical twin-screw pilot pipe extrusion trial with engineer on the Nanjing campus"
                     fill
+                    loading="lazy"
                     sizes="(min-width:1024px) 480px, 100vw"
+                    data-seo-id="cases-pilot-feature"
                     className="object-cover"
                   />
                 </div>
@@ -78,6 +107,15 @@ export default function CasesPage() {
           </div>
         </div>
       </section>
+
+      <FacilityGalleryGrid
+        id="pilot-gallery-heading"
+        eyebrow="Pilot Conversion Gallery"
+        title="Co-located extrusion testing & engineering support"
+        intro="Verified photographic records of our multi-screw pilot extruders, tooling trials and engineering review team."
+        photos={casesWorkshopPhotos}
+        columns={3}
+      />
     </>
   )
 }

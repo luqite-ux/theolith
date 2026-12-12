@@ -46,57 +46,56 @@ export interface FlagshipGrade {
   badges: { label: string; value: string }[]
 }
 
-const IMG = {
-  cpvcGrey: { src: "/images/products/cpvc-granules-grey.jpg", alt: "Dark grey C-PVC injection granules on white studio background" },
-  cpvcFire: { src: "/images/products/cpvc-granules-fire.jpg", alt: "Orange fire-protection C-PVC granules on white studio background" },
-  cpvcPowder: { src: "/images/products/cpvc-compounds.jpg", alt: "C-PVC dry-blend compound powder in glass sample dish" },
-  upvcGrey: { src: "/images/products/upvc-granules.jpg", alt: "U-PVC injection granules in glass sample dish" },
-  cazn: { src: "/images/products/cazn-stabilizer.jpg", alt: "White heavy-metal-free Ca/Zn stabilizer powder in sample dish" },
-  tl: { src: "/images/products/tl-lubricant.jpg", alt: "TL-series specialty polymer lubricant and slip agent powder" },
-} satisfies Record<string, ProductImage>
+const R2 = 'https://pub-c7a22068052144a5805830c30d280128.r2.dev/site-assets/theolith/products'
+
+const gUrls = (folder: string, count: number, altPrefix: string): ProductImage[] =>
+  Array.from({ length: count }, (_, idx) => ({
+    src: `${R2}/${folder}/${String(idx + 1).padStart(2, '0')}.webp`,
+    alt: `${altPrefix} specimen view ${idx + 1}`,
+  }))
 
 export const categories: Category[] = [
   {
-    slug: "cpvc-granules",
-    name: L("C-PVC Granules"),
-    tagline: L("Injection & extrusion C-PVC granules rated for heavy industrial flanges (>20 kg), civil water & fire fittings."),
-    image: IMG.cpvcGrey.src,
-    imageAlt: IMG.cpvcGrey.alt,
+    slug: 'cpvc-granules',
+    name: L('C-PVC Granules'),
+    tagline: L('Injection & extrusion C-PVC granules rated for heavy industrial flanges (>20 kg), civil water & fire fittings.'),
+    image: `${R2}/cpvc-granules-industrial-fittings/01.webp`,
+    imageAlt: 'Dark grey C-PVC industrial fitting and flange injection granules',
   },
   {
-    slug: "cpvc-compounds",
-    name: L("C-PVC Compounds"),
-    tagline: L("Powder dry-blend compounds covering OD >= 600 mm pressure pipes, drinking-water OD <= 160 mm, fire mains & 5–40 mm boards."),
-    image: IMG.cpvcPowder.src,
-    imageAlt: IMG.cpvcPowder.alt,
+    slug: 'cpvc-compounds',
+    name: L('C-PVC Compounds'),
+    tagline: L('Powder dry-blend compounds covering OD >= 600 mm pressure pipes, drinking-water OD <= 160 mm, fire mains & 5–40 mm boards.'),
+    image: `${R2}/cpvc-compounds-industrial-fire-boards/01.webp`,
+    imageAlt: 'C-PVC industrial pressure pipe and board compound dry-blend powder',
   },
   {
-    slug: "upvc-granules",
-    name: L("U-PVC Granules"),
-    tagline: L("Non-transparent rigid fitting granules (white, grey, custom) and transparent / blue / purple clear-moulding grades."),
-    image: IMG.upvcGrey.src,
-    imageAlt: IMG.upvcGrey.alt,
+    slug: 'upvc-granules',
+    name: L('U-PVC Granules'),
+    tagline: L('Non-transparent rigid fitting granules (white, grey, custom) and transparent / blue / purple clear-moulding grades.'),
+    image: `${R2}/upvc-granules-rigid-industrial-fittings/01.webp`,
+    imageAlt: 'Rigid white and grey U-PVC injection-moulding granules',
   },
   {
-    slug: "upvc-compounds",
-    name: L("U-PVC Compounds & Packs"),
-    tagline: L("Rigid & transparent U-PVC pipe/profile compounds, extrusion screw purging compounds & resin-free additive packs."),
-    image: IMG.cpvcPowder.src,
-    imageAlt: IMG.cpvcPowder.alt,
+    slug: 'upvc-compounds',
+    name: L('U-PVC Compounds & Packs'),
+    tagline: L('Rigid & transparent U-PVC pipe/profile compounds, extrusion screw purging compounds & resin-free additive packs.'),
+    image: `${R2}/upvc-compounds-pipe-profile-dryblend/01.webp`,
+    imageAlt: 'U-PVC dry-blend pipe compound and screw purging formulation powder',
   },
   {
-    slug: "cazn-stabilizers",
-    name: L("Ca/Zn Stabilizers (TS Series)"),
-    tagline: L("Heavy-metal-free one-pack stabilizers (2.5–12.0 phr) for PVC/PVC-O pipes, window profiles, WPC/SPC boards & UL/GB/VDE cables."),
-    image: IMG.cazn.src,
-    imageAlt: IMG.cazn.alt,
+    slug: 'cazn-stabilizers',
+    name: L('Ca/Zn Stabilizers (TS Series)'),
+    tagline: L('Heavy-metal-free one-pack stabilizers (2.5–12.0 phr) for PVC/PVC-O pipes, window profiles, WPC/SPC boards & UL/GB/VDE cables.'),
+    image: `${R2}/ca-zn-stabilizer-pipes-fittings/01.webp`,
+    imageAlt: 'Heavy-metal-free TS-series Ca/Zn stabilizer fine powder in analytical dish',
   },
   {
-    slug: "tl-lubricants",
-    name: L("TL Lubricants & Slip Agents"),
-    tagline: L("Internal/external esters, paraffin, oxidized PE & composite wax systems for transparent/opaque PVC plus engineering plastic slip agents."),
-    image: IMG.tl.src,
-    imageAlt: IMG.tl.alt,
+    slug: 'tl-lubricants',
+    name: L('TL Lubricants & Slip Agents'),
+    tagline: L('Internal/external esters, paraffin, oxidized PE & composite wax systems for transparent/opaque PVC plus engineering plastic slip agents.'),
+    image: `${R2}/tl-series-pvc-lubricants-slip-agents/01.webp`,
+    imageAlt: 'TL-series specialty polymer lubricant and slip agent formulation sample',
   },
 ]
 
@@ -114,7 +113,7 @@ export const productGroups: ProductGroup[] = [
       "High corrosion resistance and high Vicat softening performance",
     ],
     applications: ["Industrial Pressure Pipe", "Transparent Fittings"],
-    images: [IMG.cpvcGrey, IMG.cpvcPowder],
+    images: gUrls('cpvc-granules-industrial-fittings', 7, 'C-PVC industrial fitting & flange granules'),
     tables: [
       {
         title: "C-PVC Industrial Fitting & Flange Granule Specifications (Products Sheet TPB-25-002)",
@@ -141,7 +140,7 @@ export const productGroups: ProductGroup[] = [
       "Consistent mould-filling balance for threaded & socketed water fittings",
     ],
     applications: ["Potable Water"],
-    images: [IMG.cpvcGrey, IMG.cpvcPowder],
+    images: gUrls('cpvc-granules-civil-water-fittings', 8, 'C-PVC potable water fitting granules'),
     tables: [
       {
         title: "C-PVC Civil Water Fitting Granule Specifications",
@@ -165,7 +164,7 @@ export const productGroups: ProductGroup[] = [
       "Color-matched with TG-F115-OR fire-main extrusion compounds",
     ],
     applications: ["Fire Sprinkler"],
-    images: [IMG.cpvcFire, IMG.cpvcGrey],
+    images: gUrls('cpvc-granules-fire-protection-fittings', 9, 'Orange C-PVC fire sprinkler fitting granules'),
     tables: [
       {
         title: "C-PVC Fire-Protection Granule Specifications",
@@ -189,7 +188,7 @@ export const productGroups: ProductGroup[] = [
       "Sheet & structural board compounds spanning THK 5–20 mm and 20–40 mm",
     ],
     applications: ["Industrial Pressure Pipe", "Fire Sprinkler", "WPC/SPC Board"],
-    images: [IMG.cpvcPowder, IMG.cpvcFire],
+    images: gUrls('cpvc-compounds-industrial-fire-boards', 4, 'C-PVC industrial pipe, fire-main & board compounds'),
     tables: [
       {
         title: "C-PVC Industrial, Fire-Main & Sheet/Board Compound Specifications",
@@ -220,7 +219,7 @@ export const productGroups: ProductGroup[] = [
       "Supplied as ready-to-extrude dry-blend powder with batch COA",
     ],
     applications: ["Potable Water"],
-    images: [IMG.cpvcPowder, IMG.cpvcGrey],
+    images: gUrls('cpvc-compounds-civil-potable-pipe', 3, 'C-PVC civil potable water pipe compound'),
     tables: [
       {
         title: "C-PVC Potable & Civil Water Pipe Compound Specifications",
@@ -245,7 +244,7 @@ export const productGroups: ProductGroup[] = [
       "High dimensional accuracy and clean gate separation on multi-cavity moulds",
     ],
     applications: ["Industrial Pressure Pipe"],
-    images: [IMG.upvcGrey, IMG.cpvcGrey],
+    images: gUrls('upvc-granules-rigid-industrial-fittings', 5, 'U-PVC non-transparent rigid fitting granules'),
     tables: [
       {
         title: "U-PVC Non-Transparent Rigid Fitting Granule Options (Products Sheet p.6)",
@@ -271,7 +270,7 @@ export const productGroups: ProductGroup[] = [
       "Formulated alongside TL internal/external optical lubricants",
     ],
     applications: ["Transparent Fittings"],
-    images: [IMG.upvcGrey, IMG.cpvcGrey],
+    images: gUrls('upvc-granules-transparent-custom', 4, 'Transparent & tinted U-PVC fitting granules'),
     tables: [
       {
         title: "U-PVC Transparent & Tinted Fitting Granule Options (Products Sheet p.6)",
@@ -298,7 +297,7 @@ export const productGroups: ProductGroup[] = [
       "Resin-free custom additive packs cut freight & raw-resin cost",
     ],
     applications: ["Industrial Pressure Pipe", "Window Profile", "Transparent Fittings"],
-    images: [IMG.cpvcPowder, IMG.cazn],
+    images: gUrls('upvc-compounds-pipe-profile-dryblend', 3, 'U-PVC pipe dry-blend & screw purging compound'),
     tables: [
       {
         title: "U-PVC Compounds, Purging Systems & Additive-Pack Offerings",
@@ -325,7 +324,7 @@ export const productGroups: ProductGroup[] = [
       "Low plate-out, high output rates & clean interior/exterior pipe finish",
     ],
     applications: ["Industrial Pressure Pipe", "Potable Water"],
-    images: [IMG.cazn, IMG.cpvcPowder],
+    images: [...gUrls('ca-zn-stabilizer-pipes-fittings', 1, 'Ca/Zn pipe & fitting stabilizer'), ...gUrls('cpvc-compounds-civil-potable-pipe', 2, 'Pipe compounding powder blend')],
     tables: [
       {
         title: "TS-Series Ca/Zn Stabilizers for Pipes (Products Sheet p.1)",
@@ -368,7 +367,7 @@ export const productGroups: ProductGroup[] = [
       "Dedicated grades for high-filling profiles and thick/thin edge banding",
     ],
     applications: ["Window Profile"],
-    images: [IMG.cazn, IMG.cpvcPowder],
+    images: [...gUrls('ca-zn-stabilizer-profiles-edge-banding', 1, 'Ca/Zn window profile & edge banding stabilizer'), ...gUrls('upvc-compounds-pipe-profile-dryblend', 2, 'Window profile dry-blend compound')],
     tables: [
       {
         title: "TS-Series Ca/Zn Stabilizers for Window Profiles & Edge Banding (Products Sheet p.2)",
@@ -396,7 +395,7 @@ export const productGroups: ProductGroup[] = [
       "TS-85 Series handles wide non-foamed opaque industrial PVC boards",
     ],
     applications: ["WPC/SPC Board"],
-    images: [IMG.cazn, IMG.cpvcPowder],
+    images: [...gUrls('ca-zn-stabilizer-sheets-wpc-spc-boards', 1, 'Ca/Zn foamed WPC/SPC board stabilizer'), ...gUrls('upvc-compounds-pipe-profile-dryblend', 2, 'Board compounding powder blend')],
     tables: [
       {
         title: "TS-Series Ca/Zn Stabilizers for Foamed Boards, Flooring & Industrial Sheet (Products Sheet p.3)",
@@ -424,7 +423,7 @@ export const productGroups: ProductGroup[] = [
       "Dedicated TS-CT-201M (1.0–2.0 phr) prevents copper patina (aerugo) on clear cables",
     ],
     applications: ["Wire & Cable"],
-    images: [IMG.cazn, IMG.cpvcPowder],
+    images: [...gUrls('ca-zn-stabilizer-wires-cables', 1, 'TS-C wire & cable Ca/Zn stabilizer'), ...gUrls('cpvc-compounds-industrial-fire-boards', 2, 'Cable compound powder blend')],
     tables: [
       {
         title: "TS-C Wire & Cable Ca/Zn Stabilizer Specifications (Products Sheet p.4)",
@@ -457,7 +456,7 @@ export const productGroups: ProductGroup[] = [
       "3 specialized TL-8099 / TL-8658 / TL-8680 slip agents for engineering plastics",
     ],
     applications: ["Transparent Fittings", "Industrial Pressure Pipe", "Window Profile", "Wire & Cable"],
-    images: [IMG.tl, IMG.cazn],
+    images: [...gUrls('tl-series-pvc-lubricants-slip-agents', 1, 'TL-series lubricant & engineering slip agent'), ...gUrls('upvc-granules-transparent-custom', 2, 'Optical PVC clarity specimen')],
     tables: [
       {
         title: "Transparent PVC Lubricants (Also Applicable to Non-Transparent PVC)",

@@ -1,24 +1,51 @@
-import type { Metadata } from "next"
-import Link from "next/link"
-import { PageHero } from "@/components/page-hero"
-import { QualityCardGrid } from "@/components/quality-section"
-import { Reveal } from "@/components/reveal"
-import { SectionHeading } from "@/components/section-heading"
-import { qualityCards } from "@/lib/site-data"
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import { FacilityGalleryGrid } from '@/components/facility-gallery-grid'
+import { PageHero } from '@/components/page-hero'
+import { QualityCardGrid } from '@/components/quality-section'
+import { Reveal } from '@/components/reveal'
+import { SectionHeading } from '@/components/section-heading'
+import { getTenantSiteData } from '@/lib/data-backend'
+import { clampSeoText, resolveCanonicalFormalHost } from '@/lib/seo-host-guard'
+import { buildBreadcrumbSchema, serializeJsonLd } from '@/lib/seo-schema'
+import { qualityCards, qualityFacilityPhotos } from '@/lib/site-data'
+import { siteContentMetadata } from '@/lib/site-content/site-content'
 
-export const metadata: Metadata = {
-  title: "Quality & Certifications",
-  description: "ISO 9001, ISO 14001, RoHS/REACH heavy-metal-free testing, potable TG-D101-C compliance, batch COA release and third-party inspection readiness.",
+export const revalidate = 60
+
+export async function generateMetadata(): Promise<Metadata> {
+  const [tenant, cmsMeta] = await Promise.all([
+    getTenantSiteData('en'),
+    siteContentMetadata('/quality', 'en'),
+  ])
+  const formalHost = resolveCanonicalFormalHost(tenant.domain)
+  return {
+    title: clampSeoText('Quality & Compliance | ISO 9001, ISO 14001 & RoHS/REACH', 64),
+    description: clampSeoText(
+      'Review all 8 individual quality governance records, heavy-metal-free TS & TG audits, batch COA release and third-party inspection readiness.',
+      155,
+    ),
+    ...cmsMeta,
+    ...(formalHost ? { alternates: { canonical: `https://${formalHost}/quality` } } : {}),
+  }
 }
 
-export default function QualityPage() {
+export default async function QualityPage() {
+  const tenant = await getTenantSiteData('en')
+  const base = `https://${resolveCanonicalFormalHost(tenant.domain) || tenant.domain || 'theolith.vercel.app'}`
+  const breadcrumb = buildBreadcrumbSchema([
+    { name: 'Home', url: `${base}/` },
+    { name: 'Quality & Compliance', url: `${base}/quality` },
+  ])
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumb) }} />
       <PageHero
         eyebrow="Quality & Compliance"
         title="Independent verification & heavy-metal-free governance"
         intro="Each management system, substance screening protocol and inspection standard is separated cleanly below so procurement and QA teams can audit every item."
-        crumbs={[{ label: "Quality" }]}
+        crumbs={[{ label: 'Quality' }]}
       />
 
       <section aria-labelledby="all-certs-heading" className="bg-background py-20">
@@ -48,6 +75,15 @@ export default function QualityPage() {
           </Reveal>
         </div>
       </section>
+
+      <FacilityGalleryGrid
+        id="qa-gallery-heading"
+        eyebrow="Inspection & Testing Benches"
+        title="Lot COA verification & Vicat / colour-hold metrology"
+        intro="Every commercial lot undergoes dimensional, thermal stability, impact and spectrophotometer colour audits inside our 1,000 m2 QC lab."
+        photos={qualityFacilityPhotos}
+        columns={4}
+      />
     </>
   )
 }

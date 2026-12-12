@@ -1,16 +1,23 @@
-"use client"
+'use client'
 
-import Image from "next/image"
-import Link from "next/link"
-import { usePathname } from "next/navigation"
-import { useCallback, useEffect, useRef, useState } from "react"
-import { ArrowRight, ChevronDown, Menu, X } from "lucide-react"
-import { categories } from "@/lib/catalog-data"
-import { t } from "@/lib/i18n"
-import { navItems } from "@/lib/site-data"
-import { cn } from "@/lib/utils"
+import Image from 'next/image'
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { ArrowRight, ChevronDown, Menu, X } from 'lucide-react'
+import type { CategoryNavItem } from '@/lib/data-backend'
+import { navItems, R2_BRAND } from '@/lib/site-data'
+import { siteTypographyStyle } from '@/lib/site-content/typography'
+import { cn } from '@/lib/utils'
 
-export function SiteHeader() {
+interface SiteHeaderProps {
+  categories: CategoryNavItem[]
+  logoUrl?: string
+  navValues?: Record<string, unknown>
+  navStyles?: Record<string, unknown>
+}
+
+export function SiteHeader({ categories, logoUrl = R2_BRAND.logo, navValues, navStyles }: SiteHeaderProps) {
   const pathname = usePathname()
   const [megaOpen, setMegaOpen] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -18,6 +25,10 @@ export function SiteHeader() {
   const hoverOpenedAt = useRef<number>(0)
   const panelRef = useRef<HTMLDivElement>(null)
   const toggleRef = useRef<HTMLButtonElement>(null)
+
+  const navLinkTypo = siteTypographyStyle(navStyles, 'nav_link')
+  const productsLabel = typeof navValues?.products === 'string' && navValues.products.trim() ? navValues.products.trim() : null
+  const ctaLabel = typeof navValues?.cta_label === 'string' && navValues.cta_label.trim() ? navValues.cta_label.trim() : 'Request Sample'
 
   const cancelClose = useCallback(() => {
     if (closeTimer.current) clearTimeout(closeTimer.current)
@@ -42,38 +53,40 @@ export function SiteHeader() {
   useEffect(() => () => cancelClose(), [cancelClose])
 
   const focusItem = (index: number) => {
-    const items = panelRef.current?.querySelectorAll<HTMLElement>("[data-mega-item]")
+    const items = panelRef.current?.querySelectorAll<HTMLElement>('[data-mega-item]')
     if (!items?.length) return
     items[(index + items.length) % items.length]?.focus()
   }
 
   const onPanelKeyDown = (e: React.KeyboardEvent) => {
-    const items = Array.from(panelRef.current?.querySelectorAll<HTMLElement>("[data-mega-item]") ?? [])
+    const items = Array.from(panelRef.current?.querySelectorAll<HTMLElement>('[data-mega-item]') ?? [])
     const current = items.indexOf(document.activeElement as HTMLElement)
-    if (e.key === "Escape") {
+    if (e.key === 'Escape') {
       setMegaOpen(false)
       toggleRef.current?.focus()
-    } else if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+    } else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
       e.preventDefault()
       focusItem(current + 1)
-    } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
       e.preventDefault()
       focusItem(current - 1)
     }
   }
 
-  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href))
+  const isActive = (href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href))
+  const labelFor = (item: (typeof navItems)[number]) => (item.mega && productsLabel ? productsLabel : item.label)
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
         <Link href="/" aria-label="Theolith Functional Materials, home" className="shrink-0">
           <Image
-            src="/images/brand/theolith-logo.png"
+            src={logoUrl}
             alt="Theolith Functional Materials"
             width={160}
             height={48}
-            priority
+            loading="eager"
+            data-seo-id="brand-logo-header"
             className="h-10 w-auto object-contain"
           />
         </Link>
@@ -88,7 +101,7 @@ export function SiteHeader() {
                   onMouseLeave={scheduleClose}
                   onFocus={cancelClose}
                   onKeyDown={(e) => {
-                    if (e.key === "Escape") {
+                    if (e.key === 'Escape') {
                       setMegaOpen(false)
                       toggleRef.current?.focus()
                     }
@@ -97,13 +110,14 @@ export function SiteHeader() {
                   <div className="flex items-center">
                     <Link
                       href={item.href}
-                      aria-current={isActive(item.href) ? "page" : undefined}
+                      style={navLinkTypo}
+                      aria-current={isActive(item.href) ? 'page' : undefined}
                       className={cn(
-                        "rounded-md py-2 pl-3 text-sm font-semibold hover:text-primary",
-                        isActive(item.href) ? "text-primary" : "text-foreground",
+                        'hq-typography rounded-md py-2 pl-3 text-sm font-semibold hover:text-primary',
+                        isActive(item.href) ? 'text-primary' : 'text-foreground',
                       )}
                     >
-                      {item.label}
+                      {labelFor(item)}
                     </Link>
                     <button
                       ref={toggleRef}
@@ -119,7 +133,7 @@ export function SiteHeader() {
                         })
                       }}
                       onKeyDown={(e) => {
-                        if (e.key === "ArrowDown") {
+                        if (e.key === 'ArrowDown') {
                           e.preventDefault()
                           setMegaOpen(true)
                           requestAnimationFrame(() => focusItem(0))
@@ -127,7 +141,7 @@ export function SiteHeader() {
                       }}
                       className="rounded-md px-1.5 py-2 text-muted-foreground hover:text-primary"
                     >
-                      <ChevronDown className={cn("size-4 transition-transform", megaOpen && "rotate-180")} aria-hidden />
+                      <ChevronDown className={cn('size-4 transition-transform', megaOpen && 'rotate-180')} aria-hidden />
                     </button>
                   </div>
                   {megaOpen && (
@@ -155,8 +169,8 @@ export function SiteHeader() {
                                     className="object-contain"
                                   />
                                 </span>
-                                <span className="mt-3 text-sm font-bold text-foreground group-hover:text-primary">{t(c.name)}</span>
-                                <span className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted-foreground">{t(c.tagline)}</span>
+                                <span className="mt-3 text-sm font-bold text-foreground group-hover:text-primary">{c.name}</span>
+                                <span className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted-foreground">{c.tagline}</span>
                               </Link>
                             </li>
                           ))}
@@ -178,15 +192,16 @@ export function SiteHeader() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    aria-current={isActive(item.href) ? "page" : undefined}
+                    style={navLinkTypo}
+                    aria-current={isActive(item.href) ? 'page' : undefined}
                     className={cn(
-                      "relative block rounded-md px-3 py-2 text-sm font-semibold hover:text-primary",
+                      'hq-typography relative block rounded-md px-3 py-2 text-sm font-semibold hover:text-primary',
                       isActive(item.href)
-                        ? "text-primary after:absolute after:inset-x-3 after:-bottom-0.5 after:h-0.5 after:bg-accent"
-                        : "text-foreground",
+                        ? 'text-primary after:absolute after:inset-x-3 after:-bottom-0.5 after:h-0.5 after:bg-accent'
+                        : 'text-foreground',
                     )}
                   >
-                    {item.label}
+                    {labelFor(item)}
                   </Link>
                 </li>
               ),
@@ -199,14 +214,14 @@ export function SiteHeader() {
             href="/contact"
             className="hidden rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90 sm:inline-block"
           >
-            Request Sample
+            {ctaLabel}
           </Link>
           <button
             type="button"
             className="rounded-md p-2 text-foreground hover:bg-muted xl:hidden"
             aria-expanded={mobileOpen}
             aria-controls="mobile-menu"
-            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             onClick={() => setMobileOpen((o) => !o)}
           >
             {mobileOpen ? <X className="size-6" aria-hidden /> : <Menu className="size-6" aria-hidden />}
@@ -218,7 +233,7 @@ export function SiteHeader() {
         <nav
           id="mobile-menu"
           aria-label="Mobile"
-          onKeyDown={(e) => e.key === "Escape" && setMobileOpen(false)}
+          onKeyDown={(e) => e.key === 'Escape' && setMobileOpen(false)}
           className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-border bg-background xl:hidden"
         >
           <ul className="mx-auto max-w-7xl px-4 py-3 sm:px-6">
@@ -226,10 +241,14 @@ export function SiteHeader() {
               <li key={item.href} className="border-b border-border last:border-0">
                 <Link
                   href={item.href}
-                  aria-current={isActive(item.href) ? "page" : undefined}
-                  className={cn("block py-3 text-base font-semibold", isActive(item.href) ? "text-primary" : "text-foreground")}
+                  style={navLinkTypo}
+                  aria-current={isActive(item.href) ? 'page' : undefined}
+                  className={cn(
+                    'hq-typography block py-3 text-base font-semibold',
+                    isActive(item.href) ? 'text-primary' : 'text-foreground',
+                  )}
                 >
-                  {item.label}
+                  {labelFor(item)}
                 </Link>
                 {item.mega && (
                   <ul className="mb-3 grid grid-cols-2 gap-2">
@@ -239,7 +258,7 @@ export function SiteHeader() {
                           href={`/products?category=${c.slug}`}
                           className="block rounded-md border border-border px-3 py-2 text-sm text-muted-foreground hover:border-accent hover:text-foreground"
                         >
-                          {t(c.name)}
+                          {c.name}
                         </Link>
                       </li>
                     ))}
@@ -250,7 +269,7 @@ export function SiteHeader() {
           </ul>
           <div className="mx-auto max-w-7xl px-4 pb-4 sm:px-6">
             <Link href="/contact" className="block rounded-md bg-primary px-4 py-3 text-center text-sm font-semibold text-primary-foreground">
-              Request Sample
+              {ctaLabel}
             </Link>
           </div>
         </nav>

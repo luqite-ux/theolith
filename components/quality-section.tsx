@@ -1,13 +1,13 @@
-import Image from "next/image"
-import Link from "next/link"
-import { ShieldCheck } from "lucide-react"
-import type { QualityCard } from "@/lib/site-data"
-import { Reveal } from "./reveal"
-import { SectionHeading } from "./section-heading"
+import Image from 'next/image'
+import Link from 'next/link'
+import { ShieldCheck } from 'lucide-react'
+import { R2_BASE, type QualityCard } from '@/lib/site-data'
+import { Reveal } from './reveal'
+import { SectionHeading } from './section-heading'
 
 export function QualityCardGrid({ cards, cols = 3 }: { cards: QualityCard[]; cols?: 3 | 4 }) {
   return (
-    <ul className={cols === 4 ? "grid gap-4 sm:grid-cols-2 lg:grid-cols-4" : "grid gap-4 sm:grid-cols-2 lg:grid-cols-3"}>
+    <ul className={cols === 4 ? 'grid gap-4 sm:grid-cols-2 lg:grid-cols-4' : 'grid gap-4 sm:grid-cols-2 lg:grid-cols-3'}>
       {cards.map((c, i) => (
         <li key={c.id} className="h-full">
           <Reveal delay={(i % cols) * 70} className="h-full">
@@ -24,7 +24,8 @@ export function QualityCardGrid({ cards, cols = 3 }: { cards: QualityCard[]; col
               <h3 className="mt-4 text-base font-bold leading-snug text-foreground">{c.title}</h3>
               <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{c.body}</p>
               <div className="mt-4 border-t border-border pt-3 text-xs text-muted-foreground">
-                <span className="font-semibold text-foreground">Status:</span> {c.availability}
+                <span className="font-semibold text-foreground">Status: </span>
+                {c.availability}
               </div>
             </article>
           </Reveal>
@@ -48,15 +49,17 @@ export function QualitySection({ cards }: { cards: QualityCard[] }) {
           <div className="flex flex-col overflow-hidden rounded-lg border border-border bg-background">
             <div className="relative aspect-[4/3]">
               <Image
-                src="/images/facility/rd-lab.jpg"
-                alt="Technician in a Theolith lab coat checking an extruder control panel"
+                src={`${R2_BASE}/facility/quality-control-07.webp`}
+                alt="Technician in Theolith laboratory conducting extrusion quality inspection"
                 fill
+                loading="lazy"
                 sizes="(min-width:1024px) 380px, 100vw"
+                data-seo-id="quality-section-lab"
                 className="object-cover"
               />
             </div>
             <div className="flex flex-1 flex-col p-5">
-              <p className="font-mono text-xs uppercase tracking-widest text-accent-ink">1,000 m² Testing Center</p>
+              <p className="font-mono text-xs uppercase tracking-widest text-accent-ink">1,000 m2 Testing Center</p>
               <h3 className="mt-2 text-lg font-bold text-foreground">Analytical Bench & Lot Release Governance</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                 ISO 9001 quality governance, ISO 14001 clean operations and batch COA verification before every dispatch.
