@@ -59,31 +59,39 @@ export function FacilityWalkthrough() {
               </div>
             </div>
           </div>
-          <ol className="grid gap-10 lg:gap-0">
-            {facilityZones.map((z, i) => (
-              <li
-                key={z.id}
-                ref={(n) => {
-                  refs.current[i] = n
-                }}
-                data-index={i}
-                className="lg:flex lg:min-h-[64vh] lg:flex-col lg:justify-center"
-              >
-                <Reveal>
-                  <div className="relative mb-5 aspect-[16/10] overflow-hidden rounded-lg border border-border lg:hidden">
-                    <Image src={z.image} alt={z.alt} fill sizes="100vw" className="object-cover" />
-                  </div>
-                  <div className="flex flex-wrap items-center gap-3">
-                    <p className={cn("font-mono text-xs uppercase tracking-widest", i === active ? "text-accent-ink" : "text-muted-foreground")}>
-                      {z.step}
-                    </p>
-                    <span className="rounded border border-border bg-muted px-2 py-0.5 font-mono text-[11px] text-foreground">{z.metric}</span>
-                  </div>
-                  <h3 className="mt-2 text-balance text-2xl font-bold">{z.title}</h3>
-                  <p className="mt-3 max-w-md leading-relaxed text-muted-foreground">{z.body}</p>
-                </Reveal>
-              </li>
-            ))}
+          <ol className="grid gap-4">
+            {facilityZones.map((z, i) => {
+              const activeStep = i === active
+              return (
+                <li
+                  key={z.id}
+                  ref={(n) => {
+                    refs.current[i] = n
+                  }}
+                  data-index={i}
+                  className={cn(
+                    "rounded-lg border p-5 transition-colors lg:min-h-[11rem]",
+                    activeStep ? "border-accent bg-background shadow-xs" : "border-border bg-background hover:border-primary/40",
+                  )}
+                >
+                  <Reveal>
+                    <div className="relative mb-4 aspect-[16/10] overflow-hidden rounded-lg border border-border lg:hidden">
+                      <Image src={z.image} alt={z.alt} fill sizes="100vw" className="object-cover" />
+                    </div>
+                    <button type="button" onClick={() => setActive(i)} className="w-full text-left">
+                      <div className="flex flex-wrap items-center gap-3">
+                        <p className={cn("font-mono text-xs uppercase tracking-widest", activeStep ? "text-accent-ink font-semibold" : "text-muted-foreground")}>
+                          {z.step}
+                        </p>
+                        <span className="rounded border border-border bg-muted px-2 py-0.5 font-mono text-[11px] text-foreground">{z.metric}</span>
+                      </div>
+                      <h3 className="mt-2 text-balance text-xl font-bold text-foreground">{z.title}</h3>
+                      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{z.body}</p>
+                    </button>
+                  </Reveal>
+                </li>
+              )
+            })}
           </ol>
         </div>
       </div>

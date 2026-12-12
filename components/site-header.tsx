@@ -15,6 +15,7 @@ export function SiteHeader() {
   const [megaOpen, setMegaOpen] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const hoverOpenedAt = useRef<number>(0)
   const panelRef = useRef<HTMLDivElement>(null)
   const toggleRef = useRef<HTMLButtonElement>(null)
 
@@ -23,11 +24,14 @@ export function SiteHeader() {
   }, [])
   const scheduleClose = useCallback(() => {
     cancelClose()
-    closeTimer.current = setTimeout(() => setMegaOpen(false), 110)
+    closeTimer.current = setTimeout(() => setMegaOpen(false), 140)
   }, [cancelClose])
   const openMega = useCallback(() => {
     cancelClose()
-    setMegaOpen(true)
+    setMegaOpen((was) => {
+      if (!was) hoverOpenedAt.current = Date.now()
+      return true
+    })
   }, [cancelClose])
 
   useEffect(() => {
@@ -107,7 +111,13 @@ export function SiteHeader() {
                       aria-expanded={megaOpen}
                       aria-controls="product-mega-menu"
                       aria-label="Toggle product menu"
-                      onClick={() => setMegaOpen((o) => !o)}
+                      onClick={() => {
+                        cancelClose()
+                        setMegaOpen((o) => {
+                          if (o && Date.now() - hoverOpenedAt.current < 450) return true
+                          return !o
+                        })
+                      }}
                       onKeyDown={(e) => {
                         if (e.key === "ArrowDown") {
                           e.preventDefault()

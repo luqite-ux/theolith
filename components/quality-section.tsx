@@ -5,12 +5,12 @@ import type { QualityCard } from "@/lib/site-data"
 import { Reveal } from "./reveal"
 import { SectionHeading } from "./section-heading"
 
-export function QualityCardGrid({ cards }: { cards: QualityCard[] }) {
+export function QualityCardGrid({ cards, cols = 3 }: { cards: QualityCard[]; cols?: 3 | 4 }) {
   return (
-    <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <ul className={cols === 4 ? "grid gap-4 sm:grid-cols-2 lg:grid-cols-4" : "grid gap-4 sm:grid-cols-2 lg:grid-cols-3"}>
       {cards.map((c, i) => (
         <li key={c.id} className="h-full">
-          <Reveal delay={(i % 3) * 80} className="h-full">
+          <Reveal delay={(i % cols) * 70} className="h-full">
             <article className="flex h-full min-h-56 flex-col rounded-lg border border-border bg-background p-5 transition-colors hover:border-accent">
               <div className="flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-primary">
@@ -57,15 +57,22 @@ export function QualitySection({ cards }: { cards: QualityCard[] }) {
             </div>
             <div className="flex flex-1 flex-col p-5">
               <p className="font-mono text-xs uppercase tracking-widest text-accent-ink">1,000 m² Testing Center</p>
-              <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
+              <h3 className="mt-2 text-lg font-bold text-foreground">Analytical Bench & Lot Release Governance</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                 ISO 9001 quality governance, ISO 14001 clean operations and batch COA verification before every dispatch.
               </p>
-              <Link href="/quality" className="mt-4 inline-block text-sm font-semibold text-primary hover:underline">
+              <ul className="mt-4 flex-1 space-y-2 border-t border-border pt-4 text-xs text-muted-foreground">
+                <li>• Torque rheometer melt stability screening</li>
+                <li>• Static thermal & Vicat softening verification</li>
+                <li>• Heavy-metal-free TS & TG formulation audits</li>
+                <li>• Lot-level COA & third-party PSI readiness</li>
+              </ul>
+              <Link href="/quality" className="mt-5 inline-block border-t border-border pt-4 text-sm font-semibold text-primary hover:underline">
                 View all 8 Quality & Certification programs
               </Link>
             </div>
           </div>
-          <QualityCardGrid cards={cards} />
+          <QualityCardGrid cards={cards} cols={3} />
         </div>
       </div>
     </section>

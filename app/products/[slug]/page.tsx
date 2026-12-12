@@ -39,7 +39,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
         ]}
       />
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[1fr_1.65fr] lg:px-8">
-        <div>
+        <div className="min-w-0">
           <ProductGallery images={group.images} />
           <div className="mt-6 rounded-lg border border-border bg-muted p-5">
             <h2 className="text-sm font-bold uppercase tracking-wide text-primary">Verified Highlights</h2>
@@ -53,8 +53,8 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
             </ul>
           </div>
         </div>
-        <div className="grid min-w-0 content-start gap-10">
-          <Reveal>
+        <div className="grid min-w-0 max-w-full content-start gap-10">
+          <Reveal className="min-w-0 max-w-full">
             <section aria-label="Applications">
               <h2 className="text-sm font-bold uppercase tracking-wide text-primary">Target Applications</h2>
               <ul className="mt-3 flex flex-wrap gap-2">
@@ -69,20 +69,20 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
           {group.tables.map((table) => {
             const gradeCol = table.columns.findIndex((c) => /^Grade$/i.test(c))
             return (
-              <Reveal key={table.title}>
-                <section aria-label={table.title}>
+              <Reveal key={table.title} className="min-w-0 max-w-full">
+                <section aria-label={table.title} className="min-w-0 max-w-full">
                   <h2 className="text-lg font-bold text-foreground">{table.title}</h2>
-                  <div className="mt-3 overflow-x-auto rounded-lg border border-border bg-background">
+                  <div className="mt-3 w-full max-w-full overflow-x-auto rounded-lg border border-border bg-background">
                     <table className="w-full min-w-[36rem] text-left text-sm">
                       <thead className="border-b-2 border-primary/20 bg-neutral-50">
                         <tr>
                           {table.columns.map((c) => (
-                            <th key={c} scope="col" className="px-4 py-3 font-semibold text-foreground">
+                            <th key={c} scope="col" className="whitespace-nowrap px-4 py-3 font-semibold text-foreground">
                               {c}
                             </th>
                           ))}
                           {gradeCol !== -1 && (
-                            <th scope="col" className="px-4 py-3 text-right font-semibold text-foreground">
+                            <th scope="col" className="whitespace-nowrap px-4 py-3 text-right font-semibold text-foreground">
                               Sample
                             </th>
                           )}
@@ -95,14 +95,14 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
                             <tr
                               key={row.join("|")}
                               id={code ? `grade-${encodeURIComponent(code)}` : undefined}
-                              className="border-t border-border transition-colors hover:bg-muted/40 target:bg-accent-soft/25"
+                              className="border-t border-border transition-colors hover:bg-neutral-50/70 target:bg-accent-soft/25"
                             >
                               {row.map((cell, i) => (
                                 <td
                                   key={i}
                                   className={
                                     i === gradeCol
-                                      ? "px-4 py-3 font-mono font-semibold text-primary tnum"
+                                      ? "whitespace-nowrap px-4 py-3 font-mono font-semibold text-primary tnum"
                                       : "px-4 py-3 text-muted-foreground"
                                   }
                                 >
@@ -110,7 +110,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
                                 </td>
                               ))}
                               {gradeCol !== -1 && (
-                                <td className="px-4 py-3 text-right">
+                                <td className="whitespace-nowrap px-4 py-3 text-right">
                                   <GradeInquiryButton code={code} />
                                 </td>
                               )}

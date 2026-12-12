@@ -30,7 +30,7 @@ export default function QualityPage() {
             intro="Document copies, grade-matched TDS sheets and lot COAs are issued directly alongside technical sample dispatches or commercial contract review."
           />
           <div className="mt-12">
-            <QualityCardGrid cards={qualityCards} />
+            <QualityCardGrid cards={qualityCards} cols={4} />
           </div>
 
           <Reveal delay={100}>
