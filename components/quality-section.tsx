@@ -13,11 +13,11 @@ export function QualityCardGrid({ cards, cols = 3 }: { cards: QualityCard[]; col
           <Reveal delay={(i % cols) * 70} className="h-full">
             <article className="flex h-full min-h-56 flex-col rounded-lg border border-border bg-background p-5 transition-colors hover:border-accent">
               <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-primary">
-                  <ShieldCheck className="size-4 text-accent-ink" aria-hidden />
+                <span className="inline-flex items-center gap-1.5 whitespace-nowrap font-mono text-xs font-semibold text-primary">
+                  <ShieldCheck className="size-4 shrink-0 text-accent-ink" aria-hidden />
                   {c.code}
                 </span>
-                <span className="rounded border border-border bg-muted px-2 py-0.5 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+                <span className="rounded border border-border bg-muted px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
                   {c.tag}
                 </span>
               </div>

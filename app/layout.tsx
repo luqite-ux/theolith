@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next"
 import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google"
-import { Analytics } from "@vercel/analytics/next"
 import { MotionConfig } from "framer-motion"
 import { InquiryProvider } from "@/components/inquiry-provider"
 import { SiteHeader } from "@/components/site-header"
@@ -66,7 +65,6 @@ export default function RootLayout({
             <SiteFooter />
           </InquiryProvider>
         </MotionConfig>
-        {process.env.NODE_ENV === "production" && <Analytics />}
       </body>
     </html>
   )

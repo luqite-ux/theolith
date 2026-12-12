@@ -89,14 +89,25 @@ export function HeroCarousel() {
                   )}
                 >
                   <p className="font-mono text-xs uppercase tracking-widest text-accent-soft">{slide.eyebrow}</p>
-                  <h2
-                    className={cn(
-                      "mt-3 text-balance font-bold leading-[1.1]",
-                      slide.compact ? "text-2xl xl:text-[1.85rem]" : "text-2xl xl:text-4xl",
-                    )}
-                  >
-                    {slide.headline}
-                  </h2>
+                  {i === 0 ? (
+                    <h1
+                      className={cn(
+                        "mt-3 text-balance font-bold leading-[1.1]",
+                        slide.compact ? "text-2xl xl:text-[1.85rem]" : "text-2xl xl:text-4xl",
+                      )}
+                    >
+                      {slide.headline}
+                    </h1>
+                  ) : (
+                    <h2
+                      className={cn(
+                        "mt-3 text-balance font-bold leading-[1.1]",
+                        slide.compact ? "text-2xl xl:text-[1.85rem]" : "text-2xl xl:text-4xl",
+                      )}
+                    >
+                      {slide.headline}
+                    </h2>
+                  )}
                   <p
                     className={cn(
                       "mt-3 max-w-xl text-pretty leading-relaxed text-primary-foreground/90",
