@@ -43,14 +43,15 @@ export default async function NewsArticlePage({ params }: { params: Promise<{ sl
   ])
 
   if (!article) {
+    let redirected: string | null = null
     if (hasAdapterConfig()) {
       try {
-        const redirected = await loadEntryRedirect(adapterConfig(), 'article', slug)
-        if (redirected) permanentRedirect(`/news/${redirected}`)
+        redirected = await loadEntryRedirect(adapterConfig(), 'article', slug)
       } catch {
         // Ignore unavailable redirect lookup
       }
     }
+    if (redirected) permanentRedirect(`/news/${redirected}`)
     notFound()
   }
 

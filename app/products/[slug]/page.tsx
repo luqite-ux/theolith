@@ -46,14 +46,15 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
   ])
 
   if (!group) {
+    let redirected: string | null = null
     if (hasAdapterConfig()) {
       try {
-        const redirected = await loadEntryRedirect(adapterConfig(), 'product', slug)
-        if (redirected) permanentRedirect(`/products/${redirected}`)
+        redirected = await loadEntryRedirect(adapterConfig(), 'product', slug)
       } catch {
         // Ignore unavailable redirect lookup and fall through to 404
       }
     }
+    if (redirected) permanentRedirect(`/products/${redirected}`)
     notFound()
   }
 

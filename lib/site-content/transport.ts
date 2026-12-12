@@ -17,7 +17,7 @@ export type SiteSnapshot = {
 type Fetcher = (input: string | URL | Request, init?: RequestInit & { next?: { revalidate?: number; tags?: string[] } }) => Promise<Response>
 
 export async function loadEntryRedirect(config: AdapterConfig, kind: 'product' | 'article', slug: string, fetcher: Fetcher = fetch): Promise<string | null> {
-  const response = await fetcher(`${endpoint(config, '/redirect')}?kind=${kind}&slug=${encodeURIComponent(slug)}`, { cache: 'no-store', redirect: 'error' })
+  const response = await fetcher(`${endpoint(config, '/redirect')}?kind=${kind}&slug=${encodeURIComponent(slug)}`, { cache: 'force-cache', next: { revalidate: 60, tags: ['site-content'] }, redirect: 'error' })
   if (!response.ok) throw new Error('Entry redirect unavailable')
   const result = await response.json()
   if (result.slug === null) return null
