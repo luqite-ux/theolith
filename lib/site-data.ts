@@ -15,7 +15,7 @@ export const company = {
   telHref: 'tel:+862557888832',
   hotline: '400-633-6919',
   hotlineHref: 'tel:4006336919',
-  email: 'sales@theolith.net',
+  email: 'info@theolithpolymer.com',
   addressEn: '9th Yelin Road, Gaochun District, Nanjing City, China',
   founded: 'January 14, 2021',
 }

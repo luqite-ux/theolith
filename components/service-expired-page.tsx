@@ -17,7 +17,7 @@ export function ServiceExpiredPage() {
             Administrator Portal
           </Link>
           <a
-            href="mailto:sales@theolith.net"
+            href="mailto:info@theolithpolymer.com"
             className="rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:opacity-90"
           >
             Contact Support
