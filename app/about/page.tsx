@@ -56,10 +56,10 @@ export default async function AboutPage() {
         crumbs={[{ label: 'About' }]}
       />
 
-      <section aria-labelledby="pillars-heading" className="bg-background py-20">
+      <section aria-labelledby="pillars-heading" className="bg-background py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:items-center">
-            <Reveal>
+          <div className="grid gap-8 lg:grid-cols-[1.15fr_1fr] lg:items-stretch">
+            <Reveal className="flex flex-col justify-between">
               <SectionHeading
                 id="pillars-heading"
                 eyebrow={`Founded ${company.founded}`}
@@ -77,9 +77,9 @@ export default async function AboutPage() {
               </dl>
             </Reveal>
 
-            <Reveal delay={120}>
-              <div className="overflow-hidden rounded-lg border border-border bg-muted">
-                <div className="relative aspect-[4/3]">
+            <Reveal delay={120} className="h-full">
+              <div className="flex h-full flex-col overflow-hidden rounded-lg border border-border bg-muted">
+                <div className="relative min-h-[320px] flex-1">
                   <Image
                     src={`${R2_BASE}/facility/company-exterior-19.webp`}
                     alt="Theolith Nanjing factory campus at 9th Yelin Road, Gaochun District"

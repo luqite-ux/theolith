@@ -258,7 +258,6 @@ export interface GalleryPhoto {
 export const aboutFacilityPhotos: GalleryPhoto[] = [
   { id: 'ext-19', src: `${R2_BASE}/facility/company-exterior-19.webp`, alt: 'Theolith Nanjing manufacturing plant exterior building', caption: '30,000 m2 Nanjing Campus Exterior', tag: 'Campus' },
   { id: 'team-01', src: `${R2_BASE}/facility/team-01.webp`, alt: 'Theolith R&D, formulation engineering and production team portrait', caption: 'Nanjing Formulation & Operations Team', tag: 'Team' },
-  { id: 'office-02', src: `${R2_BASE}/facility/office-02.webp`, alt: 'Theolith corporate reception lobby and engineering showcase', caption: 'Corporate Reception & Culture Hall', tag: 'Office' },
   { id: 'office-23', src: `${R2_BASE}/facility/office-23.webp`, alt: 'Polymer research and development culture showcase', caption: 'Technology-Led R&D Operations', tag: 'Culture' },
   { id: 'office-24', src: `${R2_BASE}/facility/office-24.webp`, alt: 'Customer service and technical consultation environment', caption: 'Customer Coordination & Consultation', tag: 'Culture' },
   { id: 'office-27', src: `${R2_BASE}/facility/office-27.webp`, alt: 'Corporate mission statement and innovation commitment panel', caption: 'Inheritance & Polymer Innovation', tag: 'Culture' },
