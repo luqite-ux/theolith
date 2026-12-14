@@ -60,8 +60,8 @@ export default async function CasesPage() {
             intro="Our co-located pilot extrusion workshop operates alongside an extruder equipment manufacturer so formulation, tooling and line parameters are proved together."
           />
 
-          <div className="mt-12 grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:items-start">
-            <ol className="grid gap-4 sm:grid-cols-2">
+          <div className="mt-12 grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:items-stretch">
+            <ol className="grid h-full gap-4 sm:grid-cols-2 auto-rows-fr">
               {pilotConsultationSteps.map((s, i) => (
                 <li key={s.step} className="h-full">
                   <Reveal delay={(i % 2) * 80} className="h-full">
@@ -80,9 +80,9 @@ export default async function CasesPage() {
               ))}
             </ol>
 
-            <Reveal delay={120}>
-              <div className="overflow-hidden rounded-lg border border-border bg-muted">
-                <div className="relative aspect-[4/3]">
+            <Reveal delay={120} className="h-full">
+              <div className="flex h-full flex-col overflow-hidden rounded-lg border border-border bg-muted">
+                <div className="relative aspect-[4/3] w-full shrink-0">
                   <Image
                     src={`${R2_BASE}/facility/application-14.webp`}
                     alt="Conical twin-screw pilot pipe extrusion trial with engineer on the Nanjing campus"
@@ -93,11 +93,13 @@ export default async function CasesPage() {
                     className="object-cover"
                   />
                 </div>
-                <div className="border-t border-border bg-background p-5">
-                  <h3 className="text-base font-bold text-foreground">Joint Extrusion Equipment Coverage</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                    Equipped with conical twin-screw extruders, parallel twin-screw extruders and single-screw extruders for evaluating pipe, profile, sheet and cable output prior to bulk production.
-                  </p>
+                <div className="flex flex-1 flex-col justify-between border-t border-border bg-background p-5">
+                  <div>
+                    <h3 className="text-base font-bold text-foreground">Joint Extrusion Equipment Coverage</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                      Equipped with conical twin-screw extruders, parallel twin-screw extruders and single-screw extruders for evaluating pipe, profile, sheet and cable output prior to bulk production.
+                    </p>
+                  </div>
                   <Link href="/contact" className="mt-4 inline-block text-sm font-semibold text-primary hover:underline">
                     Book a pilot evaluation trial
                   </Link>
