@@ -291,7 +291,7 @@ export const qualityFacilityPhotos: GalleryPhoto[] = [
 export const casesWorkshopPhotos: GalleryPhoto[] = [
   { id: 'app-14', src: `${R2_BASE}/facility/application-14.webp`, alt: 'Conical twin-screw pilot pipe extrusion trial with engineer', caption: 'Pipe Extrusion Pilot Trial', tag: 'Pilot Line' },
   { id: 'app-15', src: `${R2_BASE}/facility/application-15.webp`, alt: 'Co-located extruder workshop sizing and haul-off run', caption: 'Downstream Sizing & Calibration Trial', tag: 'Pilot Line' },
-  { id: 'eq-22', src: `${R2_BASE}/facility/equipment-22.webp`, alt: 'Conical, parallel twin-screw and single-screw test extruder bank', caption: 'Multi-Screw Pilot Extruder Platform', tag: 'Equipment' },
+  { id: 'eq-22', src: `${R2_BASE}/facility/equipment-22-v2.webp`, alt: 'Conical, parallel twin-screw and single-screw test extruder bank', caption: 'Multi-Screw Pilot Extruder Platform', tag: 'Equipment' },
   { id: 'eq-26', src: `${R2_BASE}/facility/equipment-26.webp`, alt: 'Extruder die-head temperature control and melt pressure monitoring', caption: 'Die-Head & Melt Pressure Tuning', tag: 'Tooling Match' },
   { id: 'team-31', src: `${R2_BASE}/facility/team-31.webp`, alt: 'Buyer engineer, Theolith chemist and equipment specialist consulting on site', caption: 'Three-Party Consultation Workflow', tag: 'Three-Party Service' },
 ]

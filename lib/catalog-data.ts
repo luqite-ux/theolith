@@ -94,7 +94,7 @@ export const categories: Category[] = [
     slug: 'tl-lubricants',
     name: L('TL Lubricants & Slip Agents'),
     tagline: L('Internal/external esters, paraffin, oxidized PE & composite wax systems for transparent/opaque PVC plus engineering plastic slip agents.'),
-    image: `${R2}/tl-series-pvc-lubricants-slip-agents/01.webp`,
+    image: `${R2}/tl-series-pvc-lubricants-slip-agents/01-v2.webp`,
     imageAlt: 'TL-series specialty polymer lubricant and slip agent formulation sample',
   },
 ]
@@ -456,7 +456,7 @@ export const productGroups: ProductGroup[] = [
       "3 specialized TL-8099 / TL-8658 / TL-8680 slip agents for engineering plastics",
     ],
     applications: ["Transparent Fittings", "Industrial Pressure Pipe", "Window Profile", "Wire & Cable"],
-    images: [...gUrls('tl-series-pvc-lubricants-slip-agents', 1, 'TL-series lubricant & engineering slip agent'), ...gUrls('upvc-granules-transparent-custom', 2, 'Optical PVC clarity specimen')],
+    images: [{ src: `${R2}/tl-series-pvc-lubricants-slip-agents/01-v2.webp`, alt: 'TL-series lubricant & engineering slip agent specimen view 1' }, ...gUrls('upvc-granules-transparent-custom', 2, 'Optical PVC clarity specimen')],
     tables: [
       {
         title: "Transparent PVC Lubricants (Also Applicable to Non-Transparent PVC)",
