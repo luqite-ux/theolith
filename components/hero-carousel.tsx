@@ -113,8 +113,8 @@ export function HeroCarousel({ bannerUrls, heroValues, heroStyles }: HeroCarouse
               <div className="bg-primary px-5 pb-4 pt-6 text-primary-foreground sm:px-8 xl:absolute xl:inset-0 xl:bg-transparent xl:p-0">
                 <div
                   className={cn(
-                    'xl:absolute xl:w-[38%]',
-                    slide.copySide === 'left' ? 'xl:left-[4%]' : 'xl:right-[4%]',
+                    'xl:absolute xl:w-[37%]',
+                    slide.copySide === 'left' ? 'xl:left-[7%]' : 'xl:right-[7%]',
                     verticalClass[slide.verticalAlign],
                   )}
                 >
