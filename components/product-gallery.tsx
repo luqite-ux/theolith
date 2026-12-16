@@ -12,7 +12,7 @@ export function ProductGallery({ images }: { images: ProductImage[] }) {
 
   return (
     <div className="grid content-start gap-3">
-      <div className="relative aspect-[4/3] overflow-hidden rounded-lg border border-border bg-background">
+      <div className="relative aspect-square w-full overflow-hidden rounded-lg border border-border bg-background p-0">
         <Image
           src={current.src}
           alt={current.alt}
@@ -20,7 +20,7 @@ export function ProductGallery({ images }: { images: ProductImage[] }) {
           priority
           sizes="(min-width:1024px) 440px, 100vw"
           data-seo-id="product-detail-main"
-          className="object-contain p-3"
+          className="h-full w-full object-cover"
         />
       </div>
       {images.length > 1 && (
@@ -35,7 +35,7 @@ export function ProductGallery({ images }: { images: ProductImage[] }) {
                   aria-current={active}
                   aria-label={`View photo ${i + 1}`}
                   className={cn(
-                    'relative block aspect-[4/3] w-full overflow-hidden rounded border bg-background transition-colors',
+                    'relative block aspect-square w-full overflow-hidden rounded border bg-background p-0 transition-colors',
                     active ? 'border-accent ring-1 ring-accent' : 'border-border hover:border-primary/50',
                   )}
                 >
@@ -46,7 +46,7 @@ export function ProductGallery({ images }: { images: ProductImage[] }) {
                     loading="lazy"
                     sizes="120px"
                     data-seo-id={`product-thumb-${i + 1}`}
-                    className="object-contain p-1"
+                    className="h-full w-full object-cover"
                   />
                 </button>
               </li>
