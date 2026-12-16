@@ -19,7 +19,7 @@ export function ProductSeriesGrid({ categories, groupCounts, seriesValues, serie
   const title =
     typeof seriesValues?.heading === 'string' && seriesValues.heading.trim()
       ? seriesValues.heading
-      : 'Six product series, one formulation partner'
+      : 'Five product series, one formulation partner'
   const intro =
     typeof seriesValues?.intro === 'string' && seriesValues.intro.trim()
       ? seriesValues.intro
@@ -42,11 +42,11 @@ export function ProductSeriesGrid({ categories, groupCounts, seriesValues, serie
           titleStyle={headingTypo}
           introStyle={bodyTypo}
         />
-        <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-12 flex flex-wrap justify-center gap-5">
           {categories.map((c, i) => {
             const count = groupCounts[c.slug] ?? 1
             return (
-              <li key={c.slug} className="h-full">
+              <li key={c.slug} className="w-full sm:w-[calc(50%-0.625rem)] lg:w-[calc(33.333%-0.834rem)]">
                 <Reveal delay={(i % 3) * 90} className="h-full">
                   <Link
                     href={`/products?category=${c.slug}`}

@@ -21,7 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: clampSeoText('PVC Additives, Ca/Zn Stabilizers & C-PVC Product Series', 64),
     description: clampSeoText(
-      'Explore 6 polymer additive & compound series across 13 product groups: C-PVC granules, C-PVC/U-PVC compounds, Ca/Zn stabilizers & TL lubricants.',
+      'Explore 5 polymer additive & compound series across 8 product groups: C-PVC granules, C-PVC/U-PVC compounds & Ca/Zn stabilizers.',
       155,
     ),
     ...cmsMeta,
@@ -43,7 +43,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
   const headerMod = snapshotModule(snapshot, '/products', 'header')
   const heroTitle =
     active?.name
-    || (typeof headerMod?.values?.title === 'string' && headerMod.values.title.trim() ? headerMod.values.title : 'Six product series for PVC processing')
+    || (typeof headerMod?.values?.title === 'string' && headerMod.values.title.trim() ? headerMod.values.title : 'Five product series for PVC processing')
   const heroIntro =
     active?.tagline
     || (typeof headerMod?.values?.intro === 'string' && headerMod.values.intro.trim()

@@ -8,7 +8,7 @@ import { applicationOptions, categories, gradeIndex, type CategorySlug } from "@
 import { t } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 
-const quickGrades = ["TS-7100B2", "TG-D101-C", "FIT-CP9001-G", "TL-8004H"]
+const quickGrades = ["TS-7100B2", "TG-D101-C", "FIT-CP9001-G", "TS-5011"]
 
 export function GradeFinder() {
   const router = useRouter()

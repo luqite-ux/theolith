@@ -154,16 +154,16 @@ export const getTenantSiteData = unstable_cache(
       siteTitle: 'Theolith Functional Materials | Ca/Zn Stabilizers & C-PVC',
       siteTagline: 'Heavy-Metal-Free Ca/Zn Stabilizers, C-PVC & U-PVC Compounds & Granules',
       siteDescription:
-        'Nanjing manufacturer of Ca/Zn stabilizers, C-PVC & U-PVC compounds and granules, and TL-series lubricants with joint pilot extrusion lab.',
+        'Nanjing manufacturer of heavy-metal-free Ca/Zn stabilizers and C-PVC & U-PVC compounds and granules with joint pilot extrusion lab.',
       seoTitle: 'Theolith Functional Materials | Ca/Zn Stabilizers & C-PVC',
       seoDescription:
-        'Source heavy-metal-free Ca/Zn stabilizers, C-PVC and U-PVC compounds, granules and TL lubricants from Theolith Functional Materials in Nanjing.',
+        'Source heavy-metal-free Ca/Zn stabilizers, C-PVC and U-PVC compounds and granules from Theolith Functional Materials in Nanjing.',
       seoKeywords: [
         'Ca/Zn stabilizer manufacturer',
         'C-PVC compound supplier',
         'C-PVC fitting granules',
         'U-PVC pipe compound',
-        'PVC polymer lubricant',
+        'U-PVC fitting granules',
         'Theolith Functional Materials',
       ],
       bannerUrls: heroSlides.map((s) => s.image),

@@ -6,7 +6,6 @@ export type CategorySlug =
   | "upvc-granules"
   | "upvc-compounds"
   | "cazn-stabilizers"
-  | "tl-lubricants"
 
 export interface Category {
   slug: CategorySlug
@@ -86,16 +85,9 @@ export const categories: Category[] = [
   {
     slug: 'cazn-stabilizers',
     name: L('Ca/Zn Stabilizers (TS Series)'),
-    tagline: L('Heavy-metal-free one-pack stabilizers (2.5–12.0 phr) for PVC/PVC-O pipes, window profiles, WPC/SPC boards & UL/GB/VDE cables.'),
+    tagline: L('Heavy-metal-free one-pack stabilizers (2.5–6.5 phr) for PVC/PVC-O pipes, pressure fittings, window profiles & furniture edge banding.'),
     image: `${R2}/ca-zn-stabilizer-pipes-fittings/01.webp`,
     imageAlt: 'Heavy-metal-free TS-series Ca/Zn stabilizer fine powder in analytical dish',
-  },
-  {
-    slug: 'tl-lubricants',
-    name: L('TL Lubricants & Slip Agents'),
-    tagline: L('Internal/external esters, paraffin, oxidized PE & composite wax systems for transparent/opaque PVC plus engineering plastic slip agents.'),
-    image: `${R2}/tl-series-pvc-lubricants-slip-agents/01-v2.webp`,
-    imageAlt: 'TL-series specialty polymer lubricant and slip agent formulation sample',
   },
 ]
 
@@ -234,17 +226,21 @@ export const productGroups: ProductGroup[] = [
   {
     slug: "upvc-non-transparent-rigid-fittings",
     category: "upvc-granules",
-    name: L("U-PVC Granules: Non-Transparent Rigid Fittings"),
+    name: L("U-PVC Granules: Rigid, Transparent & Tinted Fittings"),
     summary: L(
-      "Opaque rigid U-PVC injection granules supplied in White, Grey and custom-matched shades, with ODM/OEM compounding and formulation co-development.",
+      "Opaque rigid U-PVC injection granules (White, Grey & custom shades) and optical-clarity transparent, blue & purple tinted U-PVC fitting grades with ODM/OEM compounding support.",
     ),
     highlights: [
       "Standard industrial White and Grey plus spectrophotometer colour matching",
+      "Low-haze optical clarity in Transparent, Blue and Purple tints plus custom shades",
       "Available as finished granules or co-developed customer-specific compounds",
       "High dimensional accuracy and clean gate separation on multi-cavity moulds",
     ],
-    applications: ["Industrial Pressure Pipe"],
-    images: gUrls('upvc-granules-rigid-industrial-fittings', 5, 'U-PVC non-transparent rigid fitting granules'),
+    applications: ["Industrial Pressure Pipe", "Transparent Fittings"],
+    images: [
+      ...gUrls('upvc-granules-rigid-industrial-fittings', 5, 'U-PVC non-transparent rigid fitting granules'),
+      ...gUrls('upvc-granules-transparent-custom', 4, 'Transparent & tinted U-PVC fitting granules'),
+    ],
     tables: [
       {
         title: "U-PVC Non-Transparent Rigid Fitting Granule Options (Products Sheet p.6)",
@@ -255,23 +251,6 @@ export const productGroups: ProductGroup[] = [
           ["Custom Colors", "Injection granule", "Brand-coded pipe fittings, conduits & manifolds", "Color-matched to buyer sample; additive pack options available"],
         ],
       },
-    ],
-  },
-  {
-    slug: "upvc-transparent-tinted-fittings",
-    category: "upvc-granules",
-    name: L("U-PVC Granules: Transparent & Tinted Fittings"),
-    summary: L(
-      "Optical-clarity transparent, tinted blue, purple and custom-shaded U-PVC injection granules for chemical sight-glass unions, clear valves and display fittings.",
-    ),
-    highlights: [
-      "Low haze and high optical light transmission with minimal yellowing",
-      "Standard Clear, Blue and Purple tints plus custom colour matching",
-      "Formulated alongside TL internal/external optical lubricants",
-    ],
-    applications: ["Transparent Fittings"],
-    images: gUrls('upvc-granules-transparent-custom', 4, 'Transparent & tinted U-PVC fitting granules'),
-    tables: [
       {
         title: "U-PVC Transparent & Tinted Fitting Granule Options (Products Sheet p.6)",
         columns: ["Color Option", "Delivered Form", "Application Focus", "Engineering & Customization"],
@@ -314,17 +293,21 @@ export const productGroups: ProductGroup[] = [
   {
     slug: "cazn-pipes-fittings",
     category: "cazn-stabilizers",
-    name: L("Ca/Zn Stabilizers: Pipes & Fittings (TS-7xxx / TS-6xxx)"),
+    name: L("Ca/Zn Stabilizers: Pipes, Fittings, Window Profiles & Edge Banding (TS-7xxx / TS-6xxx / TS-5xxx)"),
     summary: L(
-      "Fourteen heavy-metal-free Ca/Zn one-pack stabilizers spanning high-pressure PVC & large PVC-O pipes (TS-7100/720x/740x, 2.5–4.0 phr) and injection fittings (TS-610x/620x, 5.0–6.5 phr).",
+      "Nineteen heavy-metal-free Ca/Zn one-pack stabilizers spanning high-pressure PVC & large PVC-O pipes (TS-7xxx, 2.5–4.0 phr), injection fittings (TS-6xxx, 5.0–6.5 phr), and parallel/conical twin-screw window profiles & edge banding (TS-5xxx, 3.5–6.0 phr).",
     ),
     highlights: [
       "10 pipe grades (2.5–4.0 phr) including large-diameter PVC-O & electrical conduit",
       "4 fitting grades (5.0–6.5 phr) with up to 5.0 / 5 heat stability for thick flanges",
-      "Low plate-out, high output rates & clean interior/exterior pipe finish",
+      "5 profile & edge-banding grades (3.5–6.0 phr) with explicit parallel (TS-5011) & conical (TS-5022) twin-screw matching",
+      "Low plate-out, high output rates, UV weatherability & clean surface finish",
     ],
-    applications: ["Industrial Pressure Pipe", "Potable Water"],
-    images: [...gUrls('ca-zn-stabilizer-pipes-fittings', 1, 'Ca/Zn pipe & fitting stabilizer'), ...gUrls('cpvc-compounds-civil-potable-pipe', 2, 'Pipe compounding powder blend')],
+    applications: ["Industrial Pressure Pipe", "Potable Water", "Window Profile"],
+    images: [
+      ...gUrls('ca-zn-stabilizer-pipes-fittings', 1, 'Ca/Zn pipe & fitting stabilizer'),
+      ...gUrls('ca-zn-stabilizer-profiles-edge-banding', 1, 'Ca/Zn window profile & edge banding stabilizer'),
+    ],
     tables: [
       {
         title: "TS-Series Ca/Zn Stabilizers for Pipes (Products Sheet p.1)",
@@ -352,23 +335,6 @@ export const productGroups: ProductGroup[] = [
           ["Drainage Fitting", "TS-6204", "Powder", "4.0 / 5", "5.0–5.5", "Eco-grade; water fittings with OD < 200 mm"],
         ],
       },
-    ],
-  },
-  {
-    slug: "cazn-window-profile-edge-banding",
-    category: "cazn-stabilizers",
-    name: L("Ca/Zn Stabilizers: Window Profiles & Edge Banding (TS-5xxx)"),
-    summary: L(
-      "Five weathering-oriented Ca/Zn one-pack stabilizers engineered separately for parallel vs. conical twin-screw window profile lines and thick/thin furniture edge banding.",
-    ),
-    highlights: [
-      "Explicit extruder matching: TS-5011 (parallel) & TS-5022 (conical twin-screw)",
-      "Excellent initial colour, UV weatherability & impact strength retention",
-      "Dedicated grades for high-filling profiles and thick/thin edge banding",
-    ],
-    applications: ["Window Profile"],
-    images: [...gUrls('ca-zn-stabilizer-profiles-edge-banding', 1, 'Ca/Zn window profile & edge banding stabilizer'), ...gUrls('upvc-compounds-pipe-profile-dryblend', 2, 'Window profile dry-blend compound')],
-    tables: [
       {
         title: "TS-Series Ca/Zn Stabilizers for Window Profiles & Edge Banding (Products Sheet p.2)",
         columns: ["Applications", "Grade", "Appearance", "Heat Stability", "Dosage (phr)", "Key Features"],
@@ -378,102 +344,6 @@ export const productGroups: ProductGroup[] = [
           ["Window Profiles", "TS-5100E5", "Powder", "4.0 / 5", "4.0–5.0", "High-filling formulation with strong processing stability"],
           ["Thick Edge Banding", "TS-5210H", "Powder", "3.5 / 5", "4.0–5.0", "Advanced grade for thick edge banding & compact extruded trim profiles"],
           ["Thin Edge Banding", "TS-5301M", "Powder", "4.0 / 5", "5.0–6.0", "Standard grade for thin edge banding with smooth glossy finish"],
-        ],
-      },
-    ],
-  },
-  {
-    slug: "cazn-sheets-wpc-spc-boards",
-    category: "cazn-stabilizers",
-    name: L("Ca/Zn Stabilizers: Foamed Sheets, WPC & SPC Boards (TS-8x)"),
-    summary: L(
-      "TS-8x Ca/Zn one-packs (4.0–6.0 phr) built for uniform closed-cell foam structure, high mineral filler loading, optional impact toughening on WPC/SPC floors, and rigid industrial boards.",
-    ),
-    highlights: [
-      "Dual TS-81 variants optimized for dark MDF/HDF vs. bright LDF/advertising boards",
-      "TS-82 (WPC) & TS-83 (SPC) customizable with integrated toughening performance",
-      "TS-85 Series handles wide non-foamed opaque industrial PVC boards",
-    ],
-    applications: ["WPC/SPC Board"],
-    images: [...gUrls('ca-zn-stabilizer-sheets-wpc-spc-boards', 1, 'Ca/Zn foamed WPC/SPC board stabilizer'), ...gUrls('upvc-compounds-pipe-profile-dryblend', 2, 'Board compounding powder blend')],
-    tables: [
-      {
-        title: "TS-Series Ca/Zn Stabilizers for Foamed Boards, Flooring & Industrial Sheet (Products Sheet p.3)",
-        columns: ["Applications", "Grade", "Appearance", "Heat Stability", "Dosage (phr)", "Key Features"],
-        rows: [
-          ["Foamed Sheet & Board / WPC", "TS-81 Series (Dark/Wood)", "Powder", "3.5 / 5", "4.0–5.0", "Normal-grade; for MDF & HDF boards in wooden or deep shades"],
-          ["Foamed Sheet & Board / WPC", "TS-81 Series (Light/Board)", "Powder", "4.0 / 5", "4.0–5.0", "Normal-grade; for LDF, advertising, bathroom, decorative & furniture boards"],
-          ["WPC Flooring", "TS-82 Series", "Powder", "4.0 / 5", "4.5–6.0", "For WPC flooring; customizable with integrated toughening modifier"],
-          ["SPC Flooring", "TS-83 Series", "Powder", "4.0 / 5", "4.5–6.0", "For high-filler SPC core; customizable with integrated toughening modifier"],
-          ["Large Industrial Board", "TS-85 Series", "Powder", "4.0 / 5", "4.0–5.0", "Normal-grade; for large non-foamed non-transparent PVC boards"],
-        ],
-      },
-    ],
-  },
-  {
-    slug: "cazn-wires-cables",
-    category: "cazn-stabilizers",
-    name: L("Ca/Zn Stabilizers: Wires & Cables (TS-C Series)"),
-    summary: L(
-      "Ten heavy-metal-free Ca/Zn stabilizers covering GB 70–90°C, UL 70–105°C, VDE 90°C automotive harness (>=105°C), anti-patina transparent wire and crosslinked cables (1.0–12.0 phr).",
-    ),
-    highlights: [
-      "Verified temperature tiers: 70–90°C, 90–105°C and >=105°C automotive grades",
-      "Excellent pigment dispersion and low water absorption for electrical stability",
-      "Dedicated TS-CT-201M (1.0–2.0 phr) prevents copper patina (aerugo) on clear cables",
-    ],
-    applications: ["Wire & Cable"],
-    images: [...gUrls('ca-zn-stabilizer-wires-cables', 1, 'TS-C wire & cable Ca/Zn stabilizer'), ...gUrls('cpvc-compounds-industrial-fire-boards', 2, 'Cable compound powder blend')],
-    tables: [
-      {
-        title: "TS-C Wire & Cable Ca/Zn Stabilizer Specifications (Products Sheet p.4)",
-        columns: ["Temp Class", "Grade", "Appearance", "Dosage (phr)", "Target Standards & Features"],
-        rows: [
-          ["70–90°C", "TS-CG-703L", "Powder", "4.0–6.0", "GB 70°C–90°C general PVC insulation & sheathing cables"],
-          ["70–90°C", "TS-CG-705L", "Powder", "4.0–6.0", "GB 70°C–90°C general PVC insulation & sheathing cables"],
-          ["70–90°C", "TS-CG-707L", "Powder", "4.0–6.0", "GB 70°C–90°C general PVC insulation & sheathing cables"],
-          ["70–90°C", "TS-CU-901L", "Powder", "4.0–6.0", "UL 70°C–90°C PVC wire & cable formulations"],
-          ["70–90°C", "TS-CU-902L", "Powder", "4.0–6.0", "UL 70°C–90°C PVC wire & cable formulations"],
-          ["90–105°C", "TS-CU-1002M", "Powder", "4.0–6.0", "GB 90°C (HI) / UL 90–105°C heat-resistant cable compounds"],
-          ["90–105°C", "TS-CU-1003H", "Powder", "4.0–6.0", "GB 90°C (HI) / UL 90–105°C heat-resistant cable compounds"],
-          [">= 105°C", "TS-CV-101E", "Powder", "5.0–10.0", "GB 90°C (HII) / VDE 90°C automotive wire & vehicle cable harness"],
-          ["Transparent", "TS-CT-201M", "Powder", "1.0–2.0", "Transparent PVC wire preventing copper patina (aerugo) discoloration"],
-          ["Crosslinked", "TS-CX-301M", "Powder", "7.0–12.0", "Formulated for radiation / chemical crosslinked PVC cables"],
-        ],
-      },
-    ],
-  },
-  {
-    slug: "tl-lubricants-slip-agents",
-    category: "tl-lubricants",
-    name: L("TL Series Polymer Lubricants & Engineering Slip Agents"),
-    summary: L(
-      "Twenty-three ester, paraffin, oxidized PE and composite wax systems divided into transparent PVC internal/external lubricants, non-transparent PVC systems, and engineering plastic slip agents.",
-    ),
-    highlights: [
-      "12 optical grades (5 internal + 7 external) engineered for crystal-clear PVC",
-      "8 non-transparent PVC internal/external & customizable compound lubricants",
-      "3 specialized TL-8099 / TL-8658 / TL-8680 slip agents for engineering plastics",
-    ],
-    applications: ["Transparent Fittings", "Industrial Pressure Pipe", "Window Profile", "Wire & Cable"],
-    images: [{ src: `${R2}/tl-series-pvc-lubricants-slip-agents/01-v2.webp`, alt: 'TL-series lubricant & engineering slip agent specimen view 1' }, ...gUrls('upvc-granules-transparent-custom', 2, 'Optical PVC clarity specimen')],
-    tables: [
-      {
-        title: "Transparent PVC Lubricants (Also Applicable to Non-Transparent PVC)",
-        columns: ["Category", "Grade", "Chemistry Base", "Functional Scope & Note"],
-        rows: [
-          ["Internal Lubricant", "TL-8004H, TL-8012, TL-8016L, TL-8038, TL-8060", "Esters & specialty polar internal systems", "Lower melt viscosity, cut internal shear heat & preserve optical clarity"],
-          ["External Lubricant", "TL-8068, TL-8070S, TL-8078W, TL-8078H, TL-HOP-300, TL-LOP-29A, TL-LOP-15A", "Paraffin, oxidized wax & precision release waxes", "Reduce metal sticking, prevent plate-out/exudation & enhance gloss; usable in non-transparent PVC too"],
-        ],
-      },
-      {
-        title: "Non-Transparent PVC & Engineering Plastic Slip Agents (Products Sheet p.7)",
-        columns: ["Category", "Grade", "Chemistry Base", "Functional Scope & Note"],
-        rows: [
-          ["Internal & External Lubricant", "TL-8032, TL-8050", "Dual-balance ester/wax system", "Balanced early fusion & release for rigid pipe, profile & fitting extrusion"],
-          ["External Lubricant", "TL-GT110, TL-EX130, TL-CEX-0040, TL-CEX-3A", "Paraffin / oxidized PE / synthetic waxes", "Late-fusion release control across high-output rigid & filled PVC lines"],
-          ["Compound Lubricant", "TL-CEX-8022, TL-CEX-6880", "Multi-component composite wax pack", "One-pack lubricant convenience; custom-compounded to exact production line requirements"],
-          ["Slip Agent (Engineering Plastics)", "TL-8099, TL-8658, TL-8680", "High-purity organic/amide slip system", "Lowers coefficient of friction & improves mould release for engineering polymers"],
         ],
       },
     ],
@@ -518,21 +388,21 @@ export const flagshipGrades: FlagshipGrade[] = [
     ],
   },
   {
-    grade: "TS-CV-101E",
-    groupSlug: "cazn-wires-cables",
-    line: "High-temp >=105°C Ca/Zn stabilizer for GB 90°C(HII) / VDE 90°C automotive & vehicle cables.",
+    grade: "TS-6101",
+    groupSlug: "cazn-pipes-fittings",
+    line: "High-stability Ca/Zn stabilizer for thick-walled U-PVC large fittings, flanges, valves & PVC-O fittings.",
     badges: [
-      { label: "Dosage", value: "5.0–10.0 phr" },
-      { label: "Temp Class", value: ">= 105°C" },
+      { label: "Dosage", value: "5.5–6.5 phr" },
+      { label: "Heat Stability", value: "5.0 / 5" },
     ],
   },
   {
-    grade: "TL-8004H",
-    groupSlug: "tl-lubricants-slip-agents",
-    line: "Internal optical lubricant for transparent PVC processing, cutting shear heat & exudation.",
+    grade: "TS-5011",
+    groupSlug: "cazn-pipes-fittings",
+    line: "Weathering-oriented Ca/Zn one-pack stabilizer tuned for parallel twin-screw window profile lines.",
     badges: [
-      { label: "Role", value: "Internal" },
-      { label: "Target", value: "Optical PVC" },
+      { label: "Dosage", value: "3.5–4.5 phr" },
+      { label: "Heat Stability", value: "4.0 / 5" },
     ],
   },
 ]
@@ -576,7 +446,6 @@ export const applicationOptions = [
   "Potable Water",
   "Window Profile",
   "WPC/SPC Board",
-  "Wire & Cable",
   "Transparent Fittings",
 ]
 

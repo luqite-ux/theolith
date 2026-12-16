@@ -152,7 +152,7 @@ export function SiteHeader({ categories, logoUrl = R2_BRAND.logo, navValues, nav
                       className="absolute inset-x-0 top-full border-b border-border bg-background shadow-xl"
                     >
                       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-                        <ul className="grid grid-cols-6 gap-3">
+                        <ul className="grid grid-cols-5 gap-3">
                           {categories.map((c) => (
                             <li key={c.slug}>
                               <Link
@@ -181,7 +181,7 @@ export function SiteHeader({ categories, logoUrl = R2_BRAND.logo, navValues, nav
                             data-mega-item
                             className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
                           >
-                            View all 6 Product Series <ArrowRight className="size-4" aria-hidden />
+                            View all {categories.length} Product Series <ArrowRight className="size-4" aria-hidden />
                           </Link>
                         </div>
                       </div>

@@ -116,12 +116,12 @@ export default async function AboutPage() {
           <SectionHeading
             id="taxonomy-heading"
             eyebrow="Portfolio architecture"
-            title="Six functional material families across our corporate catalog"
-            intro="Inspect how our TS stabilizers, TG compounds/granules, TL lubricants, TC modified polymers, TM masterbatches and screw purging systems fit together."
+            title="Five functional material families across our corporate catalog"
+            intro="Inspect how our TS stabilizers, TG compounds/granules, TC modified polymers, TM masterbatches and screw purging systems fit together."
           />
-          <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-12 flex flex-wrap justify-center gap-4">
             {productTaxonomyOverview.map((series, i) => (
-              <li key={series.code} className="h-full">
+              <li key={series.code} className="w-full sm:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.667rem)]">
                 <Reveal delay={(i % 3) * 70} className="h-full">
                   <Link href={series.href} className="group flex h-full flex-col rounded-lg border border-border bg-background p-5 transition-colors hover:border-accent">
                     <div className="flex items-center justify-between">

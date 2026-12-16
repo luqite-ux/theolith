@@ -4,18 +4,12 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useCallback, useEffect, useState } from 'react'
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react'
-import { heroSlides, type HeroSlide } from '@/lib/site-data'
+import { heroSlides } from '@/lib/site-data'
 import { imageLoadingProps } from '@/lib/site-content/seo-policy'
 import { siteTypographyStyle } from '@/lib/site-content/typography'
 import { cn } from '@/lib/utils'
 
 const AUTOPLAY_MS = 7000
-
-const verticalClass: Record<HeroSlide['verticalAlign'], string> = {
-  center: 'xl:top-1/2 xl:-translate-y-1/2',
-  top: 'xl:top-14',
-  band: 'xl:top-[27%]',
-}
 
 interface HeroCarouselProps {
   bannerUrls?: string[]
@@ -110,32 +104,23 @@ export function HeroCarousel({ bannerUrls, heroValues, heroStyles }: HeroCarouse
                 />
               </div>
 
-              <div className="bg-primary px-5 pb-4 pt-6 text-primary-foreground sm:px-8 xl:absolute xl:inset-0 xl:bg-transparent xl:p-0">
+              <div className="flex flex-1 items-center bg-primary px-5 py-6 text-primary-foreground sm:px-8 xl:absolute xl:inset-0 xl:flex xl:items-center xl:bg-transparent xl:p-0">
                 <div
                   className={cn(
-                    'xl:absolute xl:w-[37%]',
-                    slide.copySide === 'left' ? 'xl:left-[7%]' : 'xl:right-[7%]',
-                    verticalClass[slide.verticalAlign],
+                    'w-full xl:w-[37%]',
+                    slide.copySide === 'left' ? 'xl:ml-[7%]' : 'xl:ml-auto xl:mr-[7%]',
                   )}
                 >
                   <p className="font-mono text-xs uppercase tracking-widest text-accent-soft">{slide.eyebrow}</p>
                   {i === 0 ? (
                     <h1
                       style={headingTypo}
-                      className={cn(
-                        'hq-typography mt-3 text-balance font-bold leading-[1.1]',
-                        slide.compact ? 'text-2xl xl:text-[1.85rem]' : 'text-2xl xl:text-4xl',
-                      )}
+                      className="hq-typography mt-3 text-balance text-2xl font-bold leading-[1.1] xl:text-4xl"
                     >
                       {slide.headline}
                     </h1>
                   ) : (
-                    <h2
-                      className={cn(
-                        'mt-3 text-balance font-bold leading-[1.1]',
-                        slide.compact ? 'text-2xl xl:text-[1.85rem]' : 'text-2xl xl:text-4xl',
-                      )}
-                    >
+                    <h2 className="mt-3 text-balance text-2xl font-bold leading-[1.1] xl:text-4xl">
                       {slide.headline}
                     </h2>
                   )}
@@ -143,13 +128,12 @@ export function HeroCarousel({ bannerUrls, heroValues, heroStyles }: HeroCarouse
                     style={i === 0 ? subtitleTypo : undefined}
                     className={cn(
                       i === 0 && 'hq-typography',
-                      'mt-3 max-w-xl text-pretty leading-relaxed text-primary-foreground/90',
-                      slide.compact ? 'text-sm xl:text-[0.8rem] xl:leading-snug' : 'text-sm xl:text-base',
+                      'mt-3 max-w-xl text-pretty text-sm leading-relaxed text-primary-foreground/90 xl:text-base',
                     )}
                   >
                     {slide.supportingCopy}
                   </p>
-                  <div className={cn('flex flex-wrap gap-3', slide.compact ? 'mt-4' : 'mt-5 xl:mt-7')}>
+                  <div className="mt-5 flex flex-wrap gap-3 xl:mt-7">
                     <Link
                       href={slide.ctaHref}
                       tabIndex={active ? 0 : -1}

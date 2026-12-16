@@ -366,9 +366,9 @@ export const SITE_CONTENT_INITIAL_VALUES = {
             eyebrow: { en: 'Inheritance & Innovative Polymer Solutions' },
             heading: { en: 'Engineered Stabilizers & Compounds Built for Demanding PVC Lines' },
             subtitle: {
-              en: 'Heavy-metal-free Ca/Zn stabilizers, high-Vicat C-PVC & U-PVC compounds and granules, and TL-series lubricants formulated around your extruders, dies, and pressure-pipe specifications.',
+              en: 'Heavy-metal-free Ca/Zn stabilizers and high-Vicat C-PVC & U-PVC compounds and granules formulated around your extruders, dies, and pressure-pipe specifications.',
             },
-            cta_label: { en: 'Explore 6 Product Series' },
+            cta_label: { en: 'Explore 5 Product Series' },
             secondary_label: { en: 'Request Lab Sample' },
           },
         },
@@ -376,7 +376,7 @@ export const SITE_CONTENT_INITIAL_VALUES = {
           hidden: false,
           values: {
             eyebrow: { en: 'Products' },
-            heading: { en: 'Six product series, one formulation partner' },
+            heading: { en: 'Five product series, one formulation partner' },
             intro: {
               en: 'Select a polymer series aligned to your extrusion or injection line. Each formulation is tailored to your screw, die and performance spec.',
             },
@@ -387,7 +387,7 @@ export const SITE_CONTENT_INITIAL_VALUES = {
           values: {
             title: { en: 'Theolith Functional Materials | Ca/Zn Stabilizers & C-PVC' },
             description: {
-              en: 'Nanjing manufacturer of heavy-metal-free Ca/Zn stabilizers, C-PVC & U-PVC compounds and granules, and TL lubricants with joint pilot extrusion lab.',
+              en: 'Nanjing manufacturer of heavy-metal-free Ca/Zn stabilizers and C-PVC & U-PVC compounds and granules with joint pilot extrusion lab.',
             },
           },
         },
@@ -399,7 +399,7 @@ export const SITE_CONTENT_INITIAL_VALUES = {
         header: {
           hidden: false,
           values: {
-            title: { en: 'Six product series for PVC processing' },
+            title: { en: 'Five product series for PVC processing' },
             intro: {
               en: 'Select a polymer series, then open any product group to review exact dosage, Heat Stability ratings and OD / weight ranges.',
             },
@@ -410,7 +410,7 @@ export const SITE_CONTENT_INITIAL_VALUES = {
           values: {
             title: { en: 'PVC Additives, Ca/Zn Stabilizers & C-PVC Product Series' },
             description: {
-              en: 'Explore 6 polymer additive & compound series across 13 product groups: C-PVC granules, C-PVC/U-PVC compounds, Ca/Zn stabilizers & TL lubricants.',
+              en: 'Explore 5 polymer additive & compound series across 8 product groups: C-PVC granules, C-PVC/U-PVC compounds & Ca/Zn stabilizers.',
             },
           },
         },
