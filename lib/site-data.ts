@@ -273,9 +273,7 @@ export const manufacturingFacilityPhotos: GalleryPhoto[] = [
   { id: 'wh-30', src: `${R2_BASE}/facility/warehouse-30.webp`, alt: 'Branded woven bag inventory stacked in automated warehouse', caption: 'Finished Lot Storage & Inventory', tag: 'Warehouse' },
   { id: 'eq-11', src: `${R2_BASE}/facility/equipment-11.webp`, alt: 'High-shear batch mixer and temperature-controlled hopper', caption: 'Thermal Mixing & Pre-Blending Equipment', tag: 'Equipment' },
   { id: 'rd-10', src: `${R2_BASE}/facility/research-and-development-10.webp`, alt: 'R&D formulation chemist checking laboratory test specimens', caption: '1,000 m2 Formulation R&D Bay', tag: 'R&D Center' },
-  { id: 'lab-03', src: `${R2_BASE}/facility/laboratory-03.webp`, alt: 'Heavy-metal-free Ca/Zn stabilizer powder evaluation dish', caption: 'Stabilizer Powder Dispersion Testing', tag: 'Testing Lab' },
-  { id: 'lab-05', src: `${R2_BASE}/facility/laboratory-05.webp`, alt: 'Precision extrusion melt and additive testing instrument', caption: 'Analytical Extrusion Characterization', tag: 'Testing Lab' },
-  { id: 'lab-06', src: `${R2_BASE}/facility/laboratory-06.webp`, alt: 'Torque rheometer curve analysis station in testing lab', caption: 'Torque Rheometry & Fusion Balance', tag: 'Testing Lab' },
+  { id: 'lab-07', src: `${R2_BASE}/facility/laboratory-analytical-v2.webp`, alt: 'Chemist operating laboratory melt flow and analytical testing apparatus', caption: 'Torque Rheometry & Melt Flow Testing', tag: 'Testing Lab' },
   { id: 'lab-08', src: `${R2_BASE}/facility/laboratory-08.webp`, alt: 'Two-roll laboratory mixing mill for PVC thermal stability check', caption: 'Lab Two-Roll Mill Compounding Check', tag: 'Testing Lab' },
   { id: 'lab-29', src: `${R2_BASE}/facility/laboratory-29.webp`, alt: 'Laboratory analytical balance and raw material intake screening', caption: 'Raw Material Analytical Screening', tag: 'Testing Lab' },
 ]
