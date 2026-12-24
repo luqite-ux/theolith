@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-label="C-PVC Compounds: Fire Protection — Photo Coming Soon">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B3D82"/>
+      <stop offset="100%" stop-color="#06224B"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <rect width="800" height="600" fill="url(#grid)"/>
+  <rect x="36" y="36" width="728" height="528" rx="14" fill="none" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="1.5"/>
+  <rect x="330" y="148" width="140" height="4" rx="2" fill="#F97316"/>
+  <text x="400" y="198" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="4" fill="#93C5FD">THEOLITH POLYMER</text>
+  <text x="400" y="272" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" fill="#FFFFFF">C-PVC Compounds</text>
+  <text x="400" y="314" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Arial, sans-serif" font-size="24" font-weight="600" fill="#E2E8F0">Fire Protection (TG-F115-OR)</text>
+  <rect x="275" y="372" width="250" height="46" rx="23" fill="#FFFFFF" fill-opacity="0.12" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="1.5"/>
+  <text x="400" y="401" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" letter-spacing="1.5" fill="#FFFFFF">PHOTO COMING SOON</text>
+  <text x="400" y="468" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Arial, sans-serif" font-size="13" fill="#CBD5E1">Orange Dry-Blend Powder for High-Pressure Fire Mains</text>
+</svg>

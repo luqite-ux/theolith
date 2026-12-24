@@ -37,6 +37,8 @@ export function ApplicationBento({ dynamicApplications }: { dynamicApplications?
       'transparent',
       'rigid',
       'fitting',
+      'wire',
+      'cable',
     ]
 
     for (const item of dynamicApplications) {

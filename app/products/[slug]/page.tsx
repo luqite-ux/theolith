@@ -165,7 +165,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
                       </thead>
                       <tbody>
                         {table.rows.map((row) => {
-                          const code = gradeCol !== -1 ? row[gradeCol].split(/,\s*/)[0].trim() : ''
+                          const code = (gradeCol !== -1 ? row[gradeCol] : row[0] || '').split(/,\s*/)[0].trim()
                           return (
                             <tr
                               key={row.join('|')}

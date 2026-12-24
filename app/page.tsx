@@ -48,20 +48,32 @@ export default async function HomePage() {
   const dynamicGrades = products.flatMap((group) =>
     group.tables.flatMap((table) => {
       const colIdx = table.columns.findIndex((c) => /^Grade$/i.test(c))
-      if (colIdx === -1) return []
-      return table.rows.flatMap((row) =>
-        row[colIdx]
-          .split(/,\s*/)
-          .map((code) => code.trim())
-          .filter(Boolean)
-          .map((grade) => ({
-            grade,
-            groupSlug: group.slug,
-            groupName: group.name,
-            category: group.categorySlug,
-            applications: group.applications,
-          })),
-      )
+      if (colIdx !== -1) {
+        return table.rows.flatMap((row) =>
+          row[colIdx]
+            .split(/,\s*/)
+            .map((code) => code.trim())
+            .filter(Boolean)
+            .map((grade) => ({
+              grade,
+              groupSlug: group.slug,
+              groupName: group.name,
+              category: group.categorySlug,
+              applications: group.applications,
+            })),
+        )
+      }
+      // Fallback for option-based tables (e.g. U-PVC Transparent & Rigid Products)
+      return table.rows
+        .map((row) => row[0]?.trim())
+        .filter(Boolean)
+        .map((grade) => ({
+          grade,
+          groupSlug: group.slug,
+          groupName: group.name,
+          category: group.categorySlug,
+          applications: group.applications,
+        }))
     }),
   )
 

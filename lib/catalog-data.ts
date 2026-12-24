@@ -105,7 +105,7 @@ export const productGroups: ProductGroup[] = [
       "Graded flow ladder targeting part weights from <5 kg up to >20 kg",
       "High corrosion resistance and high Vicat softening performance",
     ],
-    applications: ["Industrial Pressure Pipe", "Transparent Fittings"],
+    applications: ["Industrial Pressure Pipe"],
     images: gUrls('cpvc-granules-industrial-fittings', 7, 'C-PVC industrial fitting & flange granules'),
     tables: [
       {
@@ -171,30 +171,27 @@ export const productGroups: ProductGroup[] = [
   {
     slug: "cpvc-compound-industrial-fire-board",
     category: "cpvc-compounds",
-    name: L("C-PVC Compounds: Industrial Pipe, Fire Main & Boards"),
+    name: L("C-PVC Compounds: Industrial Pipe"),
     summary: L(
-      "Pre-compounded C-PVC dry-blend powders across a full diameter and thickness ladder: industrial pipes from OD <200 mm to OD >= 600 mm, fire mains, and 5–40 mm sheets & boards.",
+      "Pre-compounded C-PVC dry-blend powders across a full diameter ladder for industrial pressure pipes from OD < 200 mm up to OD >= 600 mm.",
     ),
     highlights: [
       "Four OD tiers covering OD < 200 mm up to OD >= 600 mm pressure mains",
-      "Dedicated high-chlorine / high-Vicat orange compound TG-F115-OR",
-      "Sheet & structural board compounds spanning THK 5–20 mm and 20–40 mm",
+      "Heat stability rated 5.0 / 5 across deep-grey industrial grades",
+      "Corrosion-resistant, weatherable formulations shipped with batch COA",
     ],
-    applications: ["Industrial Pressure Pipe", "Fire Sprinkler", "WPC/SPC Board"],
-    images: gUrls('cpvc-compounds-industrial-fire-boards', 4, 'C-PVC industrial pipe, fire-main & board compounds'),
+    applications: ["Industrial Pressure Pipe"],
+    images: gUrls('cpvc-compounds-industrial-fire-boards', 4, 'C-PVC industrial pipe compounds'),
     tables: [
       {
-        title: "C-PVC Industrial, Fire-Main & Sheet/Board Compound Specifications",
-        columns: ["Grade", "Form & Color", "Heat Stability", "Size / Thickness Scope", "Primary Features"],
+        title: "C-PVC Industrial Pipe Compound Specifications (Products Sheet p.5)",
+        columns: ["Grade", "Form & Color", "Heat Stability", "Pipe OD Scope", "Primary Features"],
         rows: [
-          ["TG-C610A-G", "Powder; Deep grey", "5.0 / 5", "Pipe OD >= 600 mm", "High-grade; large-diameter high-pressure industrial pipes"],
-          ["TG-C460A-G", "Powder; Deep grey", "5.0 / 5", "400 mm <= OD <= 600 mm", "High-grade; medium-large high-pressure industrial pipes"],
-          ["TG-C240A-G", "Powder; Deep grey", "5.0 / 5", "200 mm <= OD <= 400 mm", "High-grade; mid-range high-pressure industrial pipes"],
-          ["TG-C110A-G", "Powder; Deep grey", "5.0 / 5", "Pipe OD < 200 mm", "Normal-grade; corrosion & weather resistance for industrial pipe"],
-          ["TG-C110A-W", "Powder; White", "4.5 / 5", "Pipe OD < 200 mm", "Eco-grade; white high-pressure corrosion-resistant pipes"],
-          ["TG-F115-OR", "Powder; Orange", "4.5 / 5", "High-pressure fire main", "High-grade; high chlorine & high Vicat fire-protection piping"],
-          ["TG-B20 Series", "Powder; Custom Color", "5.0 / 5", "Sheet THK 5–20 mm", "Normal-grade; dimensional stability, rigidity & clean processing"],
-          ["TG-B40 Series", "Powder; Custom Color", "5.0 / 5", "Board THK 20–40 mm", "High-grade; high Vicat & structural rigidity for thick boards"],
+          ["TG-C610A-G", "Powder; Deep grey", "5.0 / 5", "Pipe OD >= 600 mm", "High-grade; for high pressure pipes with OD >= 600 mm"],
+          ["TG-C460A-G", "Powder; Deep grey", "5.0 / 5", "400 mm <= OD <= 600 mm", "High-grade; for high pressure pipes with 600 mm >= OD >= 400 mm"],
+          ["TG-C240A-G", "Powder; Deep grey", "5.0 / 5", "200 mm <= OD <= 400 mm", "High-grade; for high pressure pipes with 400 mm >= OD >= 200 mm"],
+          ["TG-C110A-G", "Powder; Deep grey", "5.0 / 5", "Pipe OD < 200 mm", "Normal-grade; corrosion & weather resistance for high pressure industrial pipe"],
+          ["TG-C110A-W", "Powder; White", "4.5 / 5", "Pipe OD < 200 mm", "Eco-grade; white high-pressure corrosion- and weather-resistant pipes"],
         ],
       },
     ],
@@ -225,23 +222,68 @@ export const productGroups: ProductGroup[] = [
     ],
   },
   {
-    slug: "upvc-non-transparent-rigid-fittings",
-    category: "upvc-granules",
-    name: L("U-PVC Granules: Rigid, Transparent & Tinted Fittings"),
+    slug: "cpvc-compound-fire-protection",
+    category: "cpvc-compounds",
+    name: L("C-PVC Compounds: Fire Protection"),
     summary: L(
-      "Opaque rigid U-PVC injection granules (White, Grey & custom shades) and optical-clarity transparent, blue & purple tinted U-PVC fitting grades with ODM/OEM compounding support.",
+      "High-chlorine, high-Vicat orange C-PVC powder compound TG-F115-OR engineered for high-pressure fire mains and sprinkler piping systems.",
     ),
     highlights: [
-      "Standard industrial White and Grey plus spectrophotometer colour matching",
-      "Low-haze optical clarity in Transparent, Blue and Purple tints plus custom shades",
-      "Available as finished granules or co-developed customer-specific U-PVC compounds",
+      "High-chlorine, high-Vicat formulation for high-pressure fire mains",
+      "Signature orange powder color-matched with FIT-CPF2120-OR fitting granules",
+      "Heat stability rated 4.5 / 5 for clean, high-rigidity pipe extrusion",
+    ],
+    applications: ["Fire Sprinkler"],
+    images: [{ src: "/images/placeholder-cpvc-fire-protection.svg", alt: "C-PVC Compounds: Fire Protection placeholder" }],
+    tables: [
+      {
+        title: "C-PVC Fire-Main Compound Specifications (Products Sheet p.5)",
+        columns: ["Grade", "Form & Color", "Heat Stability", "Application Scope", "Primary Features"],
+        rows: [
+          ["TG-F115-OR", "Powder; Orange", "4.5 / 5", "High-pressure fire main", "High-grade; high chlorine and high Vicat formulation; high rigidity for high pressure fire mains"],
+        ],
+      },
+    ],
+  },
+  {
+    slug: "cpvc-compound-board-sheets",
+    category: "cpvc-compounds",
+    name: L("C-PVC Compounds: Board & Sheets"),
+    summary: L(
+      "High-Vicat C-PVC powder compounds engineered for corrosion-resistant extruded sheets (THK 5–20 mm) and structural industrial boards (THK 20–40 mm).",
+    ),
+    highlights: [
+      "TG-B20 Series for sheets THK 5–20 mm with strong dimensional stability",
+      "TG-B40 Series for thick boards THK 20–40 mm with high rigidity",
+      "Heat stability rated 5.0 / 5 with custom color matching available",
+    ],
+    applications: ["CPVC Board & Sheet"],
+    images: [{ src: "/images/placeholder-cpvc-board-sheets.svg", alt: "C-PVC Compounds: Board & Sheets placeholder" }],
+    tables: [
+      {
+        title: "C-PVC Board & Sheet Compound Specifications (Products Sheet p.5)",
+        columns: ["Grade", "Form & Color", "Heat Stability", "Thickness Scope", "Primary Features"],
+        rows: [
+          ["TG-B20 Series", "Powder; Custom Color", "5.0 / 5", "Sheet THK 5–20 mm", "Normal-grade; good Vicat and dimensional stability, good rigidity and excellent processing"],
+          ["TG-B40 Series", "Powder; Custom Color", "5.0 / 5", "Board THK 20–40 mm", "High-grade; high Vicat and dimensional stability, high rigidity and excellent processing"],
+        ],
+      },
+    ],
+  },
+  {
+    slug: "upvc-non-transparent-rigid-fittings",
+    category: "upvc-granules",
+    name: L("U-PVC Granules: Non-Transparent Rigid Fittings"),
+    summary: L(
+      "Opaque rigid U-PVC injection granules in White, Grey and custom colors engineered for industrial chemical valves, flanges and pressure pipe fittings.",
+    ),
+    highlights: [
+      "Standard opaque White and Grey plus spectrophotometer custom color matching",
+      "Tailored MFI and impact balance for buyer moulds and pressure ratings",
       "High dimensional accuracy and clean gate separation on multi-cavity moulds",
     ],
-    applications: ["Industrial Pressure Pipe", "Transparent Fittings"],
-    images: [
-      ...gUrls('upvc-granules-rigid-industrial-fittings', 5, 'U-PVC non-transparent rigid fitting granules'),
-      ...gUrls('upvc-granules-transparent-custom', 4, 'Transparent & tinted U-PVC fitting granules'),
-    ],
+    applications: ["Industrial Pressure Pipe"],
+    images: gUrls('upvc-granules-rigid-industrial-fittings', 5, 'U-PVC non-transparent rigid fitting granules'),
     tables: [
       {
         title: "U-PVC Non-Transparent Rigid Fitting Granule Options (Products Sheet p.6)",
@@ -252,6 +294,23 @@ export const productGroups: ProductGroup[] = [
           ["Custom Colors", "Injection granule", "Brand-coded pipe fittings, conduits & manifolds", "Color-matched to buyer sample; additive pack options available"],
         ],
       },
+    ],
+  },
+  {
+    slug: "upvc-transparent-tinted-fittings",
+    category: "upvc-granules",
+    name: L("U-PVC Granules: Transparent & Tinted Fittings"),
+    summary: L(
+      "Optical-clarity transparent, blue, purple and custom-tinted U-PVC injection granules engineered for sight-glass unions, clear couplings and cleanroom fittings.",
+    ),
+    highlights: [
+      "Low-haze optical clarity in Transparent, Blue and Purple tints plus custom shades",
+      "Balanced thermal stability window for clear multi-cavity injection moulding",
+      "Color-matched smoothly with U-PVC transparent extrusion compounds",
+    ],
+    applications: ["Transparent Fittings"],
+    images: gUrls('upvc-granules-transparent-custom', 4, 'Transparent & tinted U-PVC fitting granules'),
+    tables: [
       {
         title: "U-PVC Transparent & Tinted Fitting Granule Options (Products Sheet p.6)",
         columns: ["Color Option", "Delivered Form", "Application Focus", "Engineering & Customization"],
@@ -267,24 +326,23 @@ export const productGroups: ProductGroup[] = [
   {
     slug: "upvc-pipe-profile-dry-blend",
     category: "upvc-compounds",
-    name: L("U-PVC Compounds, Purging Materials & Resin-Free Packs"),
+    name: L("U-PVC Compounds: Industrial Pipe, Rigid Products, Purging & Resin-Free Packs"),
     summary: L(
-      "Dry-blend U-PVC compounds for rigid and transparent pipes/profiles, injection & extrusion screw purging compounds, and resin-free custom additive packs.",
+      "Dry-blend U-PVC compounds for industrial pipes and rigid U-PVC products, screw purging compounds, and resin-free custom additive packs.",
     ),
     highlights: [
-      "Covers both rigid industrial/profile and transparent clear-pipe extrusion",
-      "Screw purging compounds remove carbonized residue on changeover",
-      "Resin-free custom additive packs cut freight & raw-resin cost",
+      "Industrial rigid U-PVC compounds in White, Grey and custom shades",
+      "Screw purging compounds flush carbonized residue on color/material changeover",
+      "Resin-free custom additive packs reduce freight and raw-resin cost",
     ],
-    applications: ["Industrial Pressure Pipe", "Window Profile", "Transparent Fittings"],
+    applications: ["Industrial Pressure Pipe"],
     images: gUrls('upvc-compounds-pipe-profile-dryblend', 3, 'U-PVC pipe dry-blend & screw purging compound'),
     tables: [
       {
-        title: "U-PVC Compounds, Purging Systems & Additive-Pack Offerings",
+        title: "U-PVC Rigid Compounds, Purging Systems & Additive-Pack Offerings (Products Sheet p.6)",
         columns: ["Product Type", "Color Options", "Delivered Form", "Commercial & Process Value"],
         rows: [
-          ["Industrial Rigid U-PVC Compound", "White; Grey; Custom", "Powder dry-blend / ODM", "Ready for rigid pipe, conduit and structural U-PVC extrusion"],
-          ["Transparent U-PVC Compound", "Transparent; Blue; Purple; Custom", "Powder dry-blend", "Optically clear pipes, sight tubes and rigid clear profiles"],
+          ["Industrial Pipe & Rigid U-PVC Compound", "White; Grey; Custom Colors", "Powder dry-blend / ODM", "Ready for rigid industrial pipe, conduit and structural U-PVC extrusion"],
           ["Screw Purging Compound", "Neutral carrier", "Modified functional compound", "Flushes injection barrels and twin/single-screw extruders between colour/material runs"],
           ["Resin-Free Custom Additive Pack", "Custom formulation", "One-pack powder", "Deconstructed or co-developed with no base resin to minimize buyer freight & compounding cost"],
         ],
@@ -292,23 +350,46 @@ export const productGroups: ProductGroup[] = [
     ],
   },
   {
-    slug: "cazn-pipes-fittings",
-    category: "cazn-stabilizers",
-    name: L("Ca/Zn Stabilizers: Pipes, Fittings, Window Profiles & Edge Banding (TS-7xxx / TS-6xxx / TS-5xxx)"),
+    slug: "upvc-compound-transparent",
+    category: "upvc-compounds",
+    name: L("U-PVC Compounds: Transparent Products"),
     summary: L(
-      "Nineteen heavy-metal-free Ca/Zn one-pack stabilizers spanning high-pressure PVC & large PVC-O pipes (TS-7xxx, 2.5–4.0 phr), injection fittings (TS-6xxx, 5.0–6.5 phr), and parallel/conical twin-screw window profiles & edge banding (TS-5xxx, 3.5–6.0 phr).",
+      "Optically clear U-PVC powder dry-blend compounds in Transparent, Blue, Purple and custom tints for clear pipes, sight tubes and rigid transparent profiles.",
     ),
     highlights: [
-      "10 pipe grades (2.5–4.0 phr) including large-diameter PVC-O & electrical conduit",
-      "4 fitting grades (5.0–6.5 phr) with up to 5.0 / 5 heat stability for thick flanges",
-      "5 profile & edge-banding grades (3.5–6.0 phr) with explicit parallel (TS-5011) & conical (TS-5022) twin-screw matching",
-      "Low plate-out, high output rates, UV weatherability & clean surface finish",
+      "Low-haze optical clarity for transparent pipes, sight tubes and clear profiles",
+      "Standard Transparent, Blue and Purple tints plus custom shade matching",
+      "Formulation development & resin-free additive pack options available",
     ],
-    applications: ["Industrial Pressure Pipe", "Potable Water", "Window Profile"],
-    images: [
-      ...gUrls('ca-zn-stabilizer-pipes-fittings', 1, 'Ca/Zn pipe & fitting stabilizer'),
-      ...gUrls('ca-zn-stabilizer-profiles-edge-banding', 1, 'Ca/Zn window profile & edge banding stabilizer'),
+    applications: ["Transparent Fittings"],
+    images: [{ src: "/images/placeholder-upvc-transparent.svg", alt: "U-PVC Compounds: Transparent Products placeholder" }],
+    tables: [
+      {
+        title: "U-PVC Transparent Compound Color Options (Products Sheet p.6)",
+        columns: ["Color Option", "Delivered Form", "Application Focus", "Engineering & Customization"],
+        rows: [
+          ["Transparent", "Powder dry-blend", "Transparent pipes, sight tubes & clear profiles", "High optical clarity with balanced thermal processing window"],
+          ["Blue Tint", "Powder dry-blend", "Translucent blue rigid U-PVC pipe & profile products", "Even translucent dye dispersion tuned to extrusion line"],
+          ["Purple Tint", "Powder dry-blend", "Translucent violet specialty rigid U-PVC products", "Color-matched cleanly across pipe and fitting runs"],
+          ["Custom Colors", "Powder dry-blend", "OEM-coded transparent U-PVC extruded products", "Sample-matched shade; optional resin-free additive pack support"],
+        ],
+      },
     ],
+  },
+  {
+    slug: "cazn-pipes-fittings",
+    category: "cazn-stabilizers",
+    name: L("Ca/Zn Stabilizers: Pipes & Fittings (TS-7xxx / TS-6xxx)"),
+    summary: L(
+      "Fourteen heavy-metal-free Ca/Zn one-pack stabilizers spanning high-pressure PVC & large PVC-O pipes (TS-7xxx, 2.5–4.0 phr) and injection fittings (TS-6xxx, 5.0–6.5 phr).",
+    ),
+    highlights: [
+      "10 pipe grades (TS-7xxx, 2.5–4.0 phr) including large-diameter PVC-O & electrical conduit",
+      "4 fitting grades (TS-6xxx, 5.0–6.5 phr) with up to 5.0 / 5 heat stability for large flanges",
+      "Excellent plate-out resistance, high output rates & dimensional stability",
+    ],
+    applications: ["Industrial Pressure Pipe", "Potable Water"],
+    images: gUrls('ca-zn-stabilizer-pipes-fittings', 1, 'Ca/Zn pipe & fitting stabilizer'),
     tables: [
       {
         title: "TS-Series Ca/Zn Stabilizers for Pipes (Products Sheet p.1)",
@@ -336,6 +417,23 @@ export const productGroups: ProductGroup[] = [
           ["Drainage Fitting", "TS-6204", "Powder", "4.0 / 5", "5.0–5.5", "Eco-grade; water fittings with OD < 200 mm"],
         ],
       },
+    ],
+  },
+  {
+    slug: "cazn-window-profile-edge-banding",
+    category: "cazn-stabilizers",
+    name: L("Ca/Zn Stabilizers: Window Profiles & Edge Banding (TS-5xxx)"),
+    summary: L(
+      "Five heavy-metal-free Ca/Zn stabilizers (3.5–6.0 phr) tailored for parallel (TS-5011) and conical (TS-5022) twin-screw window profiles and furniture edge banding.",
+    ),
+    highlights: [
+      "Explicit matching for parallel (TS-5011) and conical (TS-5022) twin-screw extruders",
+      "Strong UV weatherability, impact resistance and long-term colour fastness",
+      "Dedicated thick (TS-5210H) and thin (TS-5301M) edge banding formulations",
+    ],
+    applications: ["Window Profile"],
+    images: gUrls('ca-zn-stabilizer-profiles-edge-banding', 1, 'Ca/Zn window profile & edge banding stabilizer'),
+    tables: [
       {
         title: "TS-Series Ca/Zn Stabilizers for Window Profiles & Edge Banding (Products Sheet p.2)",
         columns: ["Applications", "Grade", "Appearance", "Heat Stability", "Dosage (phr)", "Key Features"],
@@ -345,6 +443,79 @@ export const productGroups: ProductGroup[] = [
           ["Window Profiles", "TS-5100E5", "Powder", "4.0 / 5", "4.0–5.0", "High-filling formulation with strong processing stability"],
           ["Thick Edge Banding", "TS-5210H", "Powder", "3.5 / 5", "4.0–5.0", "Advanced grade for thick edge banding & compact extruded trim profiles"],
           ["Thin Edge Banding", "TS-5301M", "Powder", "4.0 / 5", "5.0–6.0", "Standard grade for thin edge banding with smooth glossy finish"],
+        ],
+      },
+    ],
+  },
+  {
+    slug: "cazn-sheets-wpc-spc-boards",
+    category: "cazn-stabilizers",
+    name: L("Ca/Zn Stabilizers: Sheets & Boards (TS-8x)"),
+    summary: L(
+      "TS-8x heavy-metal-free Ca/Zn stabilizers (4.0–6.0 phr) for foamed sheets & WPC boards (TS-81), WPC/SPC flooring (TS-82/TS-83), and large industrial boards (TS-85).",
+    ),
+    highlights: [
+      "Steady closed-cell foam structure for foamed boards and foamed WPC",
+      "TS-82 / TS-83 flooring grades customizable with toughened function",
+      "TS-85 Series formulated for large non-foamed non-transparent industrial boards",
+    ],
+    applications: ["WPC/SPC Board", "Sheets & Boards"],
+    images: gUrls('ca-zn-stabilizer-sheets-wpc-spc-boards', 1, 'Ca/Zn stabilizer for sheets, WPC & SPC boards'),
+    tables: [
+      {
+        title: "Ca/Zn Stabilizers for Foamed Products (Products Sheet p.3)",
+        columns: ["Applications", "Grade", "Appearance", "Heat Stability", "Dosage (phr)", "Key Features"],
+        rows: [
+          ["Foamed Sheet & Board; Foamed WPC", "TS-81 Series", "Powder", "3.5 / 5", "4.0–5.0", "Normal-grade; for MDF and HDF with wooden or other deep colors"],
+          ["Foamed Sheet & Board; Foamed WPC", "TS-81 Series", "Powder", "4.0 / 5", "4.0–5.0", "Normal-grade; for LDF, advertising boards, bathroom boards, decorative boards and furniture boards"],
+        ],
+      },
+      {
+        title: "Ca/Zn Stabilizers for Floorings (Products Sheet p.3)",
+        columns: ["Applications", "Grade", "Appearance", "Heat Stability", "Dosage (phr)", "Key Features"],
+        rows: [
+          ["WPC", "TS-82 Series", "Powder", "4.0 / 5", "4.5–6.0", "For WPC flooring (customizable with toughened function)"],
+          ["SPC", "TS-83 Series", "Powder", "4.0 / 5", "4.5–6.0", "For SPC flooring (customizable with toughened function)"],
+        ],
+      },
+      {
+        title: "Ca/Zn Stabilizers for Industrial Boards (Products Sheet p.3)",
+        columns: ["Applications", "Grade", "Appearance", "Heat Stability", "Dosage (phr)", "Key Features"],
+        rows: [
+          ["Large Non-transparent Industrial Board", "TS-85 Series", "Powder", "4.0 / 5", "4.0–5.0", "Normal-grade; for non-foamed industrial boards"],
+        ],
+      },
+    ],
+  },
+  {
+    slug: "cazn-wires-cables",
+    category: "cazn-stabilizers",
+    name: L("Ca/Zn Stabilizers: Wires & Cables (TS-C Series)"),
+    summary: L(
+      "Ten heavy-metal-free Ca/Zn stabilizers covering GB 70–90°C, UL 70–105°C, VDE 90°C automotive harness (>=105°C), anti-patina transparent wire and crosslinked cables (1.0–12.0 phr).",
+    ),
+    highlights: [
+      "Verified temperature tiers: 70–90°C, 90–105°C and >=105°C automotive grades",
+      "Excellent pigment dispersion and low water absorption for electrical stability",
+      "Dedicated TS-CT-201M (1.0–2.0 phr) prevents copper patina (aerugo) on clear cables",
+    ],
+    applications: ["Wire & Cable"],
+    images: gUrls('ca-zn-stabilizer-wires-cables', 1, 'Ca/Zn stabilizer for wires & cables'),
+    tables: [
+      {
+        title: "TS-C Wire & Cable Ca/Zn Stabilizer Specifications (Products Sheet p.4)",
+        columns: ["Temp Class", "Grade", "Appearance", "Dosage (phr)", "Target Standards & Features"],
+        rows: [
+          ["70–90°C", "TS-CG-703L", "Powder", "4.0–6.0", "GB 70°C–90°C general PVC insulation & sheathing cables"],
+          ["70–90°C", "TS-CG-705L", "Powder", "4.0–6.0", "GB 70°C–90°C general PVC insulation & sheathing cables"],
+          ["70–90°C", "TS-CG-707L", "Powder", "4.0–6.0", "GB 70°C–90°C general PVC insulation & sheathing cables"],
+          ["70–90°C", "TS-CU-901L", "Powder", "4.0–6.0", "UL 70°C–90°C PVC wire & cable formulations"],
+          ["70–90°C", "TS-CU-902L", "Powder", "4.0–6.0", "UL 70°C–90°C PVC wire & cable formulations"],
+          ["90–105°C", "TS-CU-1002M", "Powder", "4.0–6.0", "GB 90°C (HI) / UL 90–105°C heat-resistant cable compounds"],
+          ["90–105°C", "TS-CU-1003H", "Powder", "4.0–6.0", "GB 90°C (HI) / UL 90–105°C heat-resistant cable compounds"],
+          [">= 105°C", "TS-CV-101E", "Powder", "5.0–10.0", "GB 90°C (HII) / VDE 90°C automotive wire & vehicle cable harness"],
+          ["Transparent", "TS-CT-201M", "Powder", "1.0–2.0", "Transparent PVC wire preventing copper patina (aerugo) discoloration"],
+          ["Crosslinked", "TS-CX-301M", "Powder", "7.0–12.0", "Formulated for radiation / chemical crosslinked PVC cables"],
         ],
       },
     ],
@@ -399,7 +570,7 @@ export const flagshipGrades: FlagshipGrade[] = [
   },
   {
     grade: "TS-5011",
-    groupSlug: "cazn-pipes-fittings",
+    groupSlug: "cazn-window-profile-edge-banding",
     line: "Weathering-oriented Ca/Zn one-pack stabilizer tuned for parallel twin-screw window profile lines.",
     badges: [
       { label: "Dosage", value: "3.5–4.5 phr" },
@@ -424,9 +595,9 @@ export interface GradeIndexEntry {
 export const gradeIndex: GradeIndexEntry[] = productGroups.flatMap((group) =>
   group.tables.flatMap((table) => {
     const colIdx = table.columns.findIndex((c) => /^Grade$/i.test(c))
-    if (colIdx === -1) return []
+    const idx = colIdx !== -1 ? colIdx : 0
     return table.rows.flatMap((row) =>
-      row[colIdx]
+      row[idx]
         .split(/,\s*/)
         .map((code) => code.trim())
         .filter(Boolean)
@@ -446,7 +617,10 @@ export const applicationOptions = [
   "Fire Sprinkler",
   "Potable Water",
   "Window Profile",
+  "CPVC Board & Sheet",
   "WPC/SPC Board",
+  "Sheets & Boards",
+  "Wire & Cable",
   "Transparent Fittings",
 ]
 

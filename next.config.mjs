@@ -16,26 +16,6 @@ const nextConfig = {
   async redirects() {
     return [
       {
-        source: '/products/upvc-transparent-tinted-fittings',
-        destination: '/products/upvc-non-transparent-rigid-fittings',
-        permanent: true,
-      },
-      {
-        source: '/products/cazn-window-profile-edge-banding',
-        destination: '/products/cazn-pipes-fittings',
-        permanent: true,
-      },
-      {
-        source: '/products/cazn-sheets-wpc-spc-boards',
-        destination: '/products/cazn-pipes-fittings',
-        permanent: true,
-      },
-      {
-        source: '/products/cazn-wires-cables',
-        destination: '/products/cazn-pipes-fittings',
-        permanent: true,
-      },
-      {
         source: '/products/tl-lubricants-slip-agents',
         destination: '/products',
         permanent: true,

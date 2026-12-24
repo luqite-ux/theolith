@@ -21,7 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: clampSeoText('PVC Stabilizers & CPVC/UPVC Compound Series', 64),
     description: clampSeoText(
-      'Explore 5 product series across 8 groups: C-PVC granules, U-PVC granules, CPVC/UPVC compounds & heavy-metal-free Ca/Zn PVC stabilizers.',
+      'Explore 5 product series across 15 groups: C-PVC granules, U-PVC granules, CPVC/UPVC compounds & heavy-metal-free Ca/Zn PVC stabilizers.',
       155,
     ),
     ...cmsMeta,
