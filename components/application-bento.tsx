@@ -4,14 +4,65 @@ import Link from "next/link"
 import { useState } from "react"
 import { AnimatePresence, motion } from "framer-motion"
 import { ArrowUpRight } from "lucide-react"
-import { applicationTiles } from "@/lib/site-data"
+import { applicationTiles as staticApplicationTiles, type ApplicationTile } from "@/lib/site-data"
 import { cn } from "@/lib/utils"
 import { Reveal } from "./reveal"
 import { SectionHeading } from "./section-heading"
 
-export function ApplicationBento() {
-  const [activeId, setActiveId] = useState<string>(applicationTiles[0]?.id ?? "pressure-pipe")
-  const activeTile = applicationTiles.find((t) => t.id === activeId) ?? applicationTiles[0]
+export interface DynamicApplicationSource {
+  name: string
+  productSlug: string
+  productName: string
+  categorySlug: string
+  grades: string[]
+}
+
+export function ApplicationBento({ dynamicApplications }: { dynamicApplications?: DynamicApplicationSource[] } = {}) {
+  const tiles: ApplicationTile[] = (() => {
+    const merged = [...staticApplicationTiles]
+    if (!dynamicApplications || dynamicApplications.length === 0) return merged
+
+    const existingKeys = new Set(
+      merged.map((m) => m.title.toLowerCase()),
+    )
+    const knownMatchTokens = [
+      'pressure pipe',
+      'fire',
+      'potable',
+      'water',
+      'window profile',
+      'edge banding',
+      'board',
+      'sheet',
+      'transparent',
+      'rigid',
+      'fitting',
+    ]
+
+    for (const item of dynamicApplications) {
+      const lower = item.name.trim().toLowerCase()
+      if (!lower || existingKeys.has(lower)) continue
+      const matchesExisting = knownMatchTokens.some((tok) => lower.includes(tok))
+      if (matchesExisting) continue
+
+      existingKeys.add(lower)
+      merged.push({
+        id: `dyn-${lower.replace(/[^a-z0-9]+/g, '-')}`,
+        title: item.name,
+        sector: 'Custom Application',
+        summary: `Tailored CPVC/UPVC compound and PVC stabilizer formulations for ${item.name}.`,
+        detail: `Configured directly from our product catalog (${item.productName}). Share your screw geometry, processing window and target performance metrics for sample testing and pilot verification.`,
+        workflowNote: 'Catalog-linked application — contact engineering for custom formulation',
+        grades: item.grades.length > 0 ? item.grades.slice(0, 6) : [item.productName],
+        href: `/products/${item.productSlug}`,
+        span: '',
+      })
+    }
+    return merged
+  })()
+
+  const [activeId, setActiveId] = useState<string>(tiles[0]?.id ?? "pressure-pipe")
+  const activeTile = tiles.find((t) => t.id === activeId) ?? tiles[0]
 
   return (
     <section aria-labelledby="apps-heading" className="border-t border-border bg-background py-16">
@@ -20,11 +71,11 @@ export function ApplicationBento() {
           id="apps-heading"
           eyebrow="Applications & pilot cooperation"
           title="Built with the manufacturers who run the extruders"
-          intro="Pressure pipe, fire-main, potable water, building profile, WPC/SPC board and cable compounders co-develop custom formulations directly on our pilot workshop. Select a sector to inspect cooperation flow."
+          intro="Pressure pipe, fire-main, potable water, building profile, WPC/SPC board and rigid fitting processors co-develop custom CPVC/UPVC compound and PVC stabilizer formulations directly on our pilot workshop. Select a sector to inspect cooperation flow."
         />
 
         <ul className="mt-10 grid items-stretch gap-4 md:grid-cols-2 lg:grid-cols-3" role="tablist" aria-label="Application sectors">
-          {applicationTiles.map((tile, i) => {
+          {tiles.map((tile, i) => {
             const active = activeTile?.id === tile.id
             return (
               <li key={tile.id} className="h-full" role="presentation">

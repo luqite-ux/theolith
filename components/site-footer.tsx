@@ -98,7 +98,7 @@ export function SiteFooter({
             />
           </Link>
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-midnight-foreground/75">
-            Heavy-metal-free Ca/Zn stabilizers and C-PVC and U-PVC compounds and granules engineered in Nanjing, China.
+            Heavy-metal-free Ca/Zn PVC stabilizers and CPVC/UPVC compounds and granules engineered in Nanjing, China.
           </p>
         </div>
         <nav aria-label="Footer">

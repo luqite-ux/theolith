@@ -19,9 +19,9 @@ export async function generateMetadata(): Promise<Metadata> {
   ])
   const formalHost = resolveCanonicalFormalHost(tenant.domain)
   return {
-    title: clampSeoText('PVC Additives, Ca/Zn Stabilizers & C-PVC Product Series', 64),
+    title: clampSeoText('PVC Stabilizers & CPVC/UPVC Compound Series', 64),
     description: clampSeoText(
-      'Explore 5 polymer additive & compound series across 8 product groups: C-PVC granules, C-PVC/U-PVC compounds & Ca/Zn stabilizers.',
+      'Explore 5 product series across 8 groups: C-PVC granules, U-PVC granules, CPVC/UPVC compounds & heavy-metal-free Ca/Zn PVC stabilizers.',
       155,
     ),
     ...cmsMeta,

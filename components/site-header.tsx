@@ -152,7 +152,12 @@ export function SiteHeader({ categories, logoUrl = R2_BRAND.logo, navValues, nav
                       className="absolute inset-x-0 top-full border-b border-border bg-background shadow-xl"
                     >
                       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-                        <ul className="grid grid-cols-5 gap-3">
+                        <ul
+                          className={cn(
+                            'grid gap-3',
+                            categories.length <= 5 ? 'grid-cols-5' : 'grid-cols-3 lg:grid-cols-4',
+                          )}
+                        >
                           {categories.map((c) => (
                             <li key={c.slug}>
                               <Link

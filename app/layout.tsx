@@ -51,7 +51,7 @@ export async function generateMetadata(): Promise<Metadata> {
       description,
       url: baseUrl,
       locale: 'en_US',
-      images: [`${R2_BASE}/hero/slide-1.webp`],
+      images: [`${R2_BASE}/hero/slide-1-real-v1.webp`],
     },
   }
 }

@@ -12,7 +12,7 @@ export function NewsEmptyState() {
       <p className="font-mono text-xs uppercase tracking-widest text-accent-ink">Corporate profile</p>
       <h3 className="mt-2 text-lg font-bold text-foreground">Theolith Functional Materials (Jiangsu) Co., Ltd.</h3>
       <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">
-        Founded on January 14, 2021 in Gaochun District, Nanjing, Theolith specializes in heavy-metal-free Ca/Zn stabilizers and C-PVC and U-PVC compounds and granules. Verified technical bulletins and product notices are published here as they are released.
+        Founded on January 14, 2021 in Gaochun District, Nanjing, Theolith specializes in heavy-metal-free Ca/Zn PVC stabilizers and CPVC/UPVC compounds and granules. Verified technical bulletins and product notices are published here as they are released.
       </p>
       <Link href="/contact" className="mt-4 inline-block text-sm font-semibold text-primary hover:underline">
         Send a technical inquiry

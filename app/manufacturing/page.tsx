@@ -23,7 +23,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: clampSeoText('Nanjing Automated Facility | 5+7 Lines & 1,000 m2 Testing Lab', 64),
     description: clampSeoText(
-      'Tour Theolith 30,000 m2 Nanjing plant featuring 5 gravimetric compounding lines, 7 mixing-granulation lines, P1/P2 PLC control & testing lab.',
+      'Tour Theolith 30,000 m2 Nanjing plant: 5 CPVC/UPVC compounding lines, 7 granulation lines, P1/P2 PLC control & 1,000 m2 testing lab.',
       155,
     ),
     ...cmsMeta,

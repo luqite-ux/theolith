@@ -6,7 +6,7 @@ import { FacilityGalleryGrid } from '@/components/facility-gallery-grid'
 import { PageHero } from '@/components/page-hero'
 import { Reveal } from '@/components/reveal'
 import { SectionHeading } from '@/components/section-heading'
-import { getTenantSiteData } from '@/lib/data-backend'
+import { getBackendProducts, getTenantSiteData } from '@/lib/data-backend'
 import { clampSeoText, resolveCanonicalFormalHost } from '@/lib/seo-host-guard'
 import { buildBreadcrumbSchema, serializeJsonLd } from '@/lib/seo-schema'
 import { casesWorkshopPhotos, pilotConsultationSteps, R2_BASE } from '@/lib/site-data'
@@ -32,7 +32,31 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function CasesPage() {
-  const tenant = await getTenantSiteData('en')
+  const [tenant, products] = await Promise.all([
+    getTenantSiteData('en'),
+    getBackendProducts('en'),
+  ])
+  const dynamicAppNames = Array.from(
+    new Set(products.flatMap((p) => p.applications).map((a) => a.trim()).filter(Boolean)),
+  )
+  const dynamicApplicationSources = dynamicAppNames.map((appName) => {
+    const matched = products.filter((p) => p.applications.includes(appName))
+    const first = matched[0]
+    const grades = matched.flatMap((p) =>
+      p.tables.flatMap((tb) => {
+        const col = tb.columns.findIndex((c) => /^Grade$/i.test(c))
+        if (col === -1) return []
+        return tb.rows.map((r) => r[col]?.trim()).filter(Boolean)
+      }),
+    )
+    return {
+      name: appName,
+      productSlug: first?.slug || '',
+      productName: first?.name || appName,
+      categorySlug: first?.categorySlug || '',
+      grades: Array.from(new Set(grades)),
+    }
+  })
   const base = `https://${resolveCanonicalFormalHost(tenant.domain) || tenant.domain || 'theolith.vercel.app'}`
   const breadcrumb = buildBreadcrumbSchema([
     { name: 'Home', url: `${base}/` },
@@ -49,7 +73,7 @@ export default async function CasesPage() {
         crumbs={[{ label: 'Cases' }]}
       />
 
-      <ApplicationBento />
+      <ApplicationBento dynamicApplications={dynamicApplicationSources} />
 
       <section aria-labelledby="pilot-heading" className="bg-background py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

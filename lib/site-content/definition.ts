@@ -364,9 +364,9 @@ export const SITE_CONTENT_INITIAL_VALUES = {
           hidden: false,
           values: {
             eyebrow: { en: 'Inheritance & Innovative Polymer Solutions' },
-            heading: { en: 'Engineered Stabilizers & Compounds Built for Demanding PVC Lines' },
+            heading: { en: 'Engineered PVC Stabilizers & CPVC/UPVC Compounds Built for Demanding Lines' },
             subtitle: {
-              en: 'Heavy-metal-free Ca/Zn stabilizers and high-Vicat C-PVC & U-PVC compounds and granules formulated around your extruders, dies, and pressure-pipe specifications.',
+              en: 'Heavy-metal-free Ca/Zn PVC stabilizers and high-Vicat CPVC/UPVC compounds and granules formulated around your extruders, dies, and pressure-pipe specifications.',
             },
             cta_label: { en: 'Explore 5 Product Series' },
             secondary_label: { en: 'Request Lab Sample' },
@@ -385,9 +385,9 @@ export const SITE_CONTENT_INITIAL_VALUES = {
         seo: {
           hidden: false,
           values: {
-            title: { en: 'Theolith Functional Materials | Ca/Zn Stabilizers & C-PVC' },
+            title: { en: 'Theolith | PVC Stabilizers & CPVC/UPVC Compounds' },
             description: {
-              en: 'Nanjing manufacturer of heavy-metal-free Ca/Zn stabilizers and C-PVC & U-PVC compounds and granules with joint pilot extrusion lab.',
+              en: 'Nanjing manufacturer of heavy-metal-free Ca/Zn PVC stabilizers and CPVC/UPVC compounds & granules with a joint pilot extrusion lab.',
             },
           },
         },
@@ -408,9 +408,9 @@ export const SITE_CONTENT_INITIAL_VALUES = {
         seo: {
           hidden: false,
           values: {
-            title: { en: 'PVC Additives, Ca/Zn Stabilizers & C-PVC Product Series' },
+            title: { en: 'PVC Stabilizers & CPVC/UPVC Compound Series' },
             description: {
-              en: 'Explore 5 polymer additive & compound series across 8 product groups: C-PVC granules, C-PVC/U-PVC compounds & Ca/Zn stabilizers.',
+              en: 'Explore 5 product series across 8 groups: C-PVC granules, U-PVC granules, CPVC/UPVC compounds & heavy-metal-free Ca/Zn PVC stabilizers.',
             },
           },
         },
@@ -438,7 +438,7 @@ export const SITE_CONTENT_INITIAL_VALUES = {
           values: {
             title: { en: 'Nanjing Automated Facility | 5+7 Lines & 1,000 m2 Testing Lab' },
             description: {
-              en: 'Tour Theolith 30,000 m2 Nanjing plant featuring 5 gravimetric compounding lines, 7 mixing-granulation lines, P1/P2 PLC control & testing lab.',
+              en: 'Tour Theolith 30,000 m2 Nanjing plant: 5 CPVC/UPVC compounding lines, 7 granulation lines, P1/P2 PLC control & 1,000 m2 testing lab.',
             },
           },
         },
@@ -466,7 +466,7 @@ export const SITE_CONTENT_INITIAL_VALUES = {
           values: {
             title: { en: 'About Theolith Functional Materials | Founded 2021 in Nanjing' },
             description: {
-              en: 'Founded January 14, 2021 at 9th Yelin Road, Nanjing: automated polymer additives and C-PVC/U-PVC compounding partner.',
+              en: 'Founded January 14, 2021 at 9th Yelin Road, Nanjing: automated PVC stabilizer and CPVC/UPVC compound manufacturer.',
             },
           },
         },

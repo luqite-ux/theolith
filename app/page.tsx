@@ -45,6 +45,49 @@ export default async function HomePage() {
     return acc
   }, {})
 
+  const dynamicGrades = products.flatMap((group) =>
+    group.tables.flatMap((table) => {
+      const colIdx = table.columns.findIndex((c) => /^Grade$/i.test(c))
+      if (colIdx === -1) return []
+      return table.rows.flatMap((row) =>
+        row[colIdx]
+          .split(/,\s*/)
+          .map((code) => code.trim())
+          .filter(Boolean)
+          .map((grade) => ({
+            grade,
+            groupSlug: group.slug,
+            groupName: group.name,
+            category: group.categorySlug,
+            applications: group.applications,
+          })),
+      )
+    }),
+  )
+
+  const dynamicAppNames = Array.from(
+    new Set(products.flatMap((p) => p.applications).map((a) => a.trim()).filter(Boolean)),
+  )
+
+  const dynamicApplicationSources = dynamicAppNames.map((appName) => {
+    const matched = products.filter((p) => p.applications.includes(appName))
+    const first = matched[0]
+    const grades = matched.flatMap((p) =>
+      p.tables.flatMap((tb) => {
+        const col = tb.columns.findIndex((c) => /^Grade$/i.test(c))
+        if (col === -1) return []
+        return tb.rows.map((r) => r[col]?.trim()).filter(Boolean)
+      }),
+    )
+    return {
+      name: appName,
+      productSlug: first?.slug || '',
+      productName: first?.name || appName,
+      categorySlug: first?.categorySlug || '',
+      grades: Array.from(new Set(grades)),
+    }
+  })
+
   const heroMod = snapshotModule(snapshot, '/', 'hero')
   const seriesMod = snapshotModule(snapshot, '/', 'series')
 
@@ -56,7 +99,11 @@ export default async function HomePage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqSchema) }} />
       <HeroCarousel bannerUrls={tenant.bannerUrls} heroValues={heroMod?.values} heroStyles={heroMod?.styles} />
-      <GradeFinder />
+      <GradeFinder
+        categories={categories.map((c) => ({ slug: c.slug, name: c.name }))}
+        grades={dynamicGrades}
+        applications={dynamicAppNames}
+      />
       <ProductSeriesGrid
         categories={categories}
         groupCounts={groupCounts}
@@ -65,7 +112,7 @@ export default async function HomePage() {
       />
       <FeaturedGrades />
       <KpiCounters />
-      <ApplicationBento />
+      <ApplicationBento dynamicApplications={dynamicApplicationSources} />
       <FacilityWalkthrough />
       <QualitySection cards={homeQualityCards} />
       <FaqGrouped />

@@ -52,16 +52,16 @@ export interface HeroSlide {
 export const heroSlides: HeroSlide[] = [
   {
     id: 'polymer-matrix',
-    image: `${R2_BASE}/hero/slide-1.webp`,
-    alt: 'Molecular model and glass laboratory with a spiral of polymer pellets',
+    image: `${R2_BASE}/hero/slide-1-real-v1.webp`,
+    alt: 'Twin-screw extrusion and granulation line inside Theolith Nanjing manufacturing workshop',
     copySide: 'left',
     verticalAlign: 'center',
     objectPositionDesktop: '50% 50%',
-    objectPositionMobile: '75% 50%',
+    objectPositionMobile: '68% 50%',
     eyebrow: 'Inheritance & Innovative Polymer Solutions',
-    headline: 'Engineered Stabilizers & Compounds Built for Demanding PVC Lines',
+    headline: 'Engineered PVC Stabilizers & CPVC/UPVC Compounds Built for Demanding Lines',
     supportingCopy:
-      'Heavy-metal-free Ca/Zn stabilizers and high-Vicat C-PVC & U-PVC compounds and granules formulated around your extruders, dies, and pressure-pipe specifications.',
+      'Heavy-metal-free Ca/Zn PVC stabilizers and high-Vicat CPVC/UPVC compounds and granules formulated around your extruders, dies, and pressure-pipe specifications.',
     ctaLabel: 'Explore 5 Product Series',
     ctaHref: '/products',
     secondaryLabel: 'Request Lab Sample',
@@ -69,12 +69,12 @@ export const heroSlides: HeroSlide[] = [
   },
   {
     id: 'testing-center',
-    image: `${R2_BASE}/hero/slide-2.webp`,
-    alt: 'Microscope, glass reactor and analytical instruments in a testing laboratory',
+    image: `${R2_BASE}/hero/slide-2-real-v1.webp`,
+    alt: 'Formulation engineer running analytical testing inside the Theolith 1,000 m2 laboratory',
     copySide: 'left',
     verticalAlign: 'center',
     objectPositionDesktop: '50% 50%',
-    objectPositionMobile: '75% 50%',
+    objectPositionMobile: '68% 50%',
     eyebrow: 'ISO 9001 & ISO 14001 Managed Testing',
     headline: '1,000 m2 Testing Center & Joint Pilot Extrusion Lab',
     supportingCopy:
@@ -86,14 +86,14 @@ export const heroSlides: HeroSlide[] = [
   },
   {
     id: 'manufacturing',
-    image: `${R2_BASE}/hero/slide-3.webp`,
-    alt: 'Stainless steel dosing silos and extruder with a ribbon of coloured pellets',
+    image: `${R2_BASE}/hero/slide-3-real-v1.webp`,
+    alt: 'Theolith Functional Materials 30,000 m2 automated manufacturing plant exterior in Nanjing',
     copySide: 'left',
     verticalAlign: 'center',
     objectPositionDesktop: '50% 50%',
-    objectPositionMobile: '75% 50%',
+    objectPositionMobile: '45% 50%',
     eyebrow: '30,000 m2 Nanjing Automated Facility',
-    headline: '5 Compounding + 7 Granulation Lines with 14–15 Day Lead Time',
+    headline: '5 CPVC/UPVC Compounding + 7 Granulation Lines with 14–15 Day Lead Time',
     supportingCopy:
       'PLC-monitored gravimetric feeding across our Nanjing campus with P1/P2 automated weighing control and end-to-end raw-to-finished lot traceability.',
     ctaLabel: 'Request Technical Consultation',
@@ -129,7 +129,7 @@ export const applicationTiles: ApplicationTile[] = [
     sector: 'Chemical & Process Piping',
     summary: 'High-Vicat C-PVC & U-PVC pipe compounds (up to OD >= 600 mm) and valve/flange granules.',
     detail:
-      'Process-pipe manufacturers share screw geometry, die set, wall-thickness schedule and OD target (from < 200 mm up to OD >= 600 mm). We tailor the compound or Ca/Zn pack, then run joint validation on the co-located conical/parallel twin-screw pilot extruder before scheduling bulk lots.',
+      'Process-pipe manufacturers share screw geometry, die set, wall-thickness schedule and OD target (from < 200 mm up to OD >= 600 mm). We tailor the CPVC/UPVC compound or Ca/Zn stabilizer pack, then run joint validation on the co-located conical/parallel twin-screw pilot extruder before scheduling bulk lots.',
     workflowNote: 'Three-Party Pilot: buyer process engineer + Theolith chemist + extruder OEM technician',
     grades: ['TG-C610A-G', 'TG-C460A-G', 'FIT-CP9001-G', 'TS-7100B2', 'TS-6101'],
     href: '/products?category=cpvc-compounds',
@@ -142,7 +142,7 @@ export const applicationTiles: ApplicationTile[] = [
     summary: 'High-chlorine, high-Vicat orange C-PVC compounds and injection fitting granules.',
     detail:
       'Fire-protection pipe extruders and fitting moulders co-qualify orange C-PVC powder and granule pairs so main piping and branched fittings hold consistent flame retardancy, colour match and processing window.',
-    workflowNote: 'Paired compound + fitting granule qualification',
+    workflowNote: 'Paired CPVC/UPVC compound + fitting granule qualification',
     grades: ['TG-F115-OR', 'FIT-CPF2120-OR'],
     href: '/products/cpvc-fire-protection-granules',
     span: '',
@@ -327,7 +327,7 @@ export const qualityCards: QualityCard[] = [
     code: 'CHEM-SCREEN',
     tag: 'Substance Testing',
     title: 'RoHS & REACH Heavy-Metal-Free Verification',
-    scope: 'TS Ca/Zn stabilizer systems and heavy-metal-free compounds',
+    scope: 'TS Ca/Zn PVC stabilizer systems and heavy-metal-free CPVC/UPVC compounds',
     availability: 'Third-party testing arranged per buyer specification',
     body: 'All TS-series Ca/Zn stabilizers eliminate lead and harmful heavy-metal salts; third-party RoHS and REACH SVHC laboratory testing is arranged on buyer request.',
   },
@@ -424,7 +424,7 @@ export const faqGroups: FaqGroup[] = [
     title: 'Formulation & Customization',
     items: [
       {
-        q: 'Can you tailor a compound or stabilizer grade to our extruder and die?',
+        q: 'Can you tailor a CPVC/UPVC compound or PVC stabilizer grade to our extruder and die?',
         a: 'Yes. Formulations are adapted to your equipment, screw design, die tooling, processing temperature and target mechanical specs, then verified in our lab and co-located pilot workshop.',
       },
       {
@@ -507,7 +507,7 @@ export const aboutMilestonesAndPillars = [
 
 export const productTaxonomyOverview = [
   { code: 'TS Series', title: 'Ca/Zn Stabilizers', detail: 'Lead-free & heavy-metal-free thermal stabilizers for PVC/PVC-O pipes, fittings, window profiles & edge banding', href: '/products?category=cazn-stabilizers' },
-  { code: 'TG Series', title: 'C-PVC & U-PVC Compounds & Granules', detail: 'Tailored extrusion compounds & injection granules for pressure, potable, fire-main & industrial fittings', href: '/products?category=cpvc-granules' },
+  { code: 'TG Series', title: 'CPVC/UPVC Compounds & Granules', detail: 'Tailored extrusion CPVC/UPVC compounds & injection granules for pressure, potable, fire-main & industrial fittings', href: '/products?category=cpvc-granules' },
   { code: 'TC Series', title: 'Modified Polymers', detail: 'Custom toughness, weatherability and heat-deflection polymer modification packages tailored to buyer moulds', href: '/contact?product=tc-modified-polymer' },
   { code: 'TM Series', title: 'Functional Masterbatches', detail: 'Tailored carrier masterbatches and multi-scenario dispersion packages', href: '/contact?product=tm-functional-masterbatch' },
   { code: 'TA Series & Purging', title: 'Specialty Additives & Purging Compounds', detail: 'Screw purging compounds for injection/extrusion barrel cleaning and resin-free custom additive packs', href: '/products/upvc-pipe-profile-dry-blend' },

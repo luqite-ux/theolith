@@ -6,6 +6,7 @@ export type CategorySlug =
   | "upvc-granules"
   | "upvc-compounds"
   | "cazn-stabilizers"
+  | (string & {})
 
 export interface Category {
   slug: CategorySlug
@@ -233,7 +234,7 @@ export const productGroups: ProductGroup[] = [
     highlights: [
       "Standard industrial White and Grey plus spectrophotometer colour matching",
       "Low-haze optical clarity in Transparent, Blue and Purple tints plus custom shades",
-      "Available as finished granules or co-developed customer-specific compounds",
+      "Available as finished granules or co-developed customer-specific U-PVC compounds",
       "High dimensional accuracy and clean gate separation on multi-cavity moulds",
     ],
     applications: ["Industrial Pressure Pipe", "Transparent Fittings"],

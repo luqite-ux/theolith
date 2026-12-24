@@ -4,29 +4,55 @@ import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useMemo, useState } from "react"
 import { ArrowUpRight, Search } from "lucide-react"
-import { applicationOptions, categories, gradeIndex, type CategorySlug } from "@/lib/catalog-data"
+import { applicationOptions as staticApplications, categories as staticCategories, gradeIndex as staticGradeIndex, type CategorySlug, type GradeIndexEntry } from "@/lib/catalog-data"
 import { t } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 
 const quickGrades = ["TS-7100B2", "TG-D101-C", "FIT-CP9001-G", "TS-5011"]
 
-export function GradeFinder() {
+export interface GradeFinderProps {
+  categories?: { slug: string; name: string }[]
+  grades?: GradeIndexEntry[]
+  applications?: string[]
+}
+
+export function GradeFinder({
+  categories: propCategories,
+  grades: propGrades,
+  applications: propApplications,
+}: GradeFinderProps = {}) {
   const router = useRouter()
   const [query, setQuery] = useState("")
   const [system, setSystem] = useState<CategorySlug | "all">("all")
   const [application, setApplication] = useState<string | null>(null)
 
+  const categoryList = useMemo(
+    () =>
+      propCategories && propCategories.length > 0
+        ? propCategories
+        : staticCategories.map((c) => ({ slug: c.slug, name: t(c.name) })),
+    [propCategories],
+  )
+  const gradeList = useMemo(
+    () => (propGrades && propGrades.length > 0 ? propGrades : staticGradeIndex),
+    [propGrades],
+  )
+  const appList = useMemo(
+    () => (propApplications && propApplications.length > 0 ? propApplications : staticApplications),
+    [propApplications],
+  )
+
   const results = useMemo(() => {
     const q = query.trim().toLowerCase()
-    return gradeIndex.filter(
+    return gradeList.filter(
       (g) =>
         (system === "all" || g.category === system) &&
         (!application || g.applications.includes(application)) &&
         (!q || g.grade.toLowerCase().includes(q) || g.groupName.toLowerCase().includes(q)),
     )
-  }, [query, system, application])
+  }, [gradeList, query, system, application])
 
-  const hrefFor = (g: (typeof gradeIndex)[number]) => `/products/${g.groupSlug}#grade-${encodeURIComponent(g.grade)}`
+  const hrefFor = (g: GradeIndexEntry) => `/products/${g.groupSlug}#grade-${encodeURIComponent(g.grade)}`
   const filtered = query.trim() !== "" || system !== "all" || application !== null
   const shown = results.slice(0, 18)
 
@@ -41,7 +67,7 @@ export function GradeFinder() {
             </h2>
           </div>
           <p className="font-mono text-xs text-muted-foreground tnum" aria-live="polite">
-            {results.length} of {gradeIndex.length} grades
+            {results.length} of {gradeList.length} grades
           </p>
         </div>
 
@@ -78,9 +104,9 @@ export function GradeFinder() {
               className="h-11 w-full rounded-md border border-input bg-background px-3 text-sm focus-visible:outline-2 focus-visible:outline-ring"
             >
               <option value="all">All polymer systems</option>
-              {categories.map((c) => (
+              {categoryList.map((c) => (
                 <option key={c.slug} value={c.slug}>
-                  {t(c.name)}
+                  {c.name}
                 </option>
               ))}
             </select>
@@ -88,7 +114,7 @@ export function GradeFinder() {
         </form>
 
         <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Application">
-          {applicationOptions.map((app) => {
+          {appList.map((app) => {
             const on = application === app
             return (
               <button
@@ -135,7 +161,7 @@ export function GradeFinder() {
             <div className="flex flex-wrap items-center gap-3 text-sm">
               <span className="text-muted-foreground">Jump straight to:</span>
               {quickGrades.map((g) => {
-                const entry = gradeIndex.find((x) => x.grade === g)
+                const entry = gradeList.find((x) => x.grade === g)
                 return entry ? (
                   <Link key={g} href={hrefFor(entry)} className="rounded border border-border px-2.5 py-1 font-mono tnum hover:border-accent">
                     {g}

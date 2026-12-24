@@ -30,7 +30,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: clampSeoText('About Theolith Functional Materials | Founded 2021 in Nanjing', 64),
     description: clampSeoText(
-      'Founded January 14, 2021 at 9th Yelin Road, Nanjing: automated polymer additives and C-PVC/U-PVC compounding partner.',
+      'Founded January 14, 2021 at 9th Yelin Road, Nanjing: automated PVC stabilizer and CPVC/UPVC compound manufacturer.',
       155,
     ),
     ...cmsMeta,
@@ -117,7 +117,7 @@ export default async function AboutPage() {
             id="taxonomy-heading"
             eyebrow="Portfolio architecture"
             title="Five functional material families across our corporate catalog"
-            intro="Inspect how our TS stabilizers, TG compounds/granules, TC modified polymers, TM masterbatches and screw purging systems fit together."
+            intro="Inspect how our TS PVC stabilizers, TG CPVC/UPVC compounds & granules, TC modified polymers, TM masterbatches and screw purging systems fit together."
           />
           <ul className="mt-12 flex flex-wrap justify-center gap-4">
             {productTaxonomyOverview.map((series, i) => (
