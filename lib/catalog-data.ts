@@ -309,7 +309,7 @@ export const productGroups: ProductGroup[] = [
       "Color-matched smoothly with U-PVC transparent extrusion compounds",
     ],
     applications: ["Transparent Fittings"],
-    images: gUrls('upvc-granules-transparent-custom', 4, 'Transparent & tinted U-PVC fitting granules'),
+    images: [{ src: "/images/placeholder-upvc-granules-transparent.svg", alt: "U-PVC Granules: Transparent & Tinted Fittings placeholder" }],
     tables: [
       {
         title: "U-PVC Transparent & Tinted Fitting Granule Options (Products Sheet p.6)",

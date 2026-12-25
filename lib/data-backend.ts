@@ -418,7 +418,7 @@ export const getBackendProducts = unstable_cache(
       }
     })
   },
-  ['theolith-products-v2'],
+  ['theolith-products-v3'],
   { revalidate: 600, tags: ['products'] },
 )
 
